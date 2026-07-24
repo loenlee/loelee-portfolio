@@ -82,7 +82,7 @@ const COACH_TIERS = [
     price: 'Free',
     tag: "“Let's see if we're a fit.”",
     desc: 'Low pressure, no prep required. We focus the conversation on where you are now and what’s feeling hard.',
-    calendly: 'https://calendly.com/loenlee/30-minute-intro-w-loe',
+    calendly: 'https://calendar.app.google/TQMR98MPxVFSSk7L7',
   },
   {
     name: '3-session package',
@@ -115,7 +115,7 @@ const CoachHero = () => (
           <p className="lede reveal" style={{ marginTop: 'clamp(14px,2vw,24px)', maxWidth: '34em' }}>
             I coach folks in tech to better understand themselves, the corporate systems they're in, and how to navigate those systems while staying true to themselves. I specialize in supporting women, neurodivergent folks, and folks with ethnically diverse backgrounds.
           </p>
-          <a className="coach-book-btn reveal" style={{ marginTop: 28 }} href="https://calendly.com/loenlee/30-minute-intro-w-loe" target="_blank" rel="noreferrer">
+          <a className="coach-book-btn reveal" style={{ marginTop: 28 }} href="https://calendar.app.google/TQMR98MPxVFSSk7L7" target="_blank" rel="noreferrer">
             Book a free 30-min consultation ↗
           </a>
         </div>
@@ -266,7 +266,7 @@ const Packages = () => {
         <div className="coach-form-wrap reveal">
           <div className="coach-form-intro">
             <h3 className="h-lg">Request a paid session.</h3>
-            <p className="note" style={{ marginTop: 14, maxWidth: '26em' }}>For the $400 and $1,200 packages. Fill out the form and I’ll be in touch to find a time. For a free intro call, <a href="https://calendly.com/loenlee/30-minute-intro-w-loe" target="_blank" rel="noreferrer" style={{ color: 'var(--accent)' }}>book directly on Calendly ↗</a>.</p>
+            <p className="note" style={{ marginTop: 14, maxWidth: '26em' }}>For the $400 and $1,200 packages. Fill out the form and I’ll be in touch to find a time. For a free intro call, <a href="https://calendar.app.google/TQMR98MPxVFSSk7L7" target="_blank" rel="noreferrer" style={{ color: 'var(--accent)' }}>book directly ↗</a>.</p>
           </div>
           {sent ? (
             <div className="coach-sent" role="status">
@@ -316,7 +316,7 @@ const BookCTA = () => (
     <div className="cta-inner reveal">
       <h2 className="cta-title">Book a free 30-minute consultation.</h2>
       <p className="cta-sub">Schedule a complimentary session to talk through what you're navigating and see if coaching is the right fit.</p>
-      <a className="cta-btn" href="https://calendly.com/loenlee/30-minute-intro-w-loe" target="_blank" rel="noreferrer">
+      <a className="cta-btn" href="https://calendar.app.google/TQMR98MPxVFSSk7L7" target="_blank" rel="noreferrer">
         Book a time ↗
       </a>
     </div>
