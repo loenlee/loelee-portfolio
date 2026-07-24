@@ -149,7 +149,7 @@ const Footer = () => (
       <h2 className="big">I grow diverse<br />winning <span className="accent">teams.</span></h2>
       <div className="frow">
         <div className="links">
-          <a className="solid" href="https://calendly.com/loenlee/30-minute-intro-w-loe" target="_blank" rel="noreferrer">Book a 30-min intro call ↗</a>
+          <a className="solid" href="https://calendar.app.google/TQMR98MPxVFSSk7L7" target="_blank" rel="noreferrer">Book a 30-min intro call ↗</a>
           <a className="solid" href="https://www.linkedin.com/in/loelee" target="_blank" rel="noreferrer">LinkedIn ↗</a>
           <a href="vanta.html">Vanta</a>
           <a href="hubspot.html">HubSpot</a>
