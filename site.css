@@ -800,7 +800,7 @@ img { display: block; max-width: 100%; }
 /* ===== Footer ===== */
 .footer { background: var(--ink); color: var(--paper); padding: clamp(70px,9vw,120px) var(--gutter) 48px; }
 .footer .fwrap { max-width: var(--maxw); margin: 0 auto; }
-.footer .big { font-weight: 520; font-size: clamp(40px, 8vw, 116px); line-height: 0.92; letter-spacing: -0.04em; margin: 0; }
+.footer .big { font-family: var(--font-display); font-weight: 520; font-variation-settings: 'opsz' 30, 'WONK' 0, 'SOFT' 40; font-size: clamp(40px, 8vw, 116px); line-height: 0.92; letter-spacing: -0.04em; margin: 0; }
 .footer .big .accent { color: var(--accent); }
 .footer .frow { display:flex; flex-wrap: wrap; justify-content: space-between; gap: 32px; margin-top: clamp(40px,6vw,72px); }
 .footer .links { display:flex; flex-wrap: wrap; gap: 10px; }
