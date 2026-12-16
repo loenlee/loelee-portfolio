@@ -72,9 +72,8 @@ const Steps = ({ items }) => (
 );
 
 const Chapter = ({ n, id, label, lead, note, children }) => (
-  <section className="chapter wrap" id={id}>
+  <section className="chapter wrap" id={id} aria-label={label}>
     <div className="chapter-head">
-      <div className="kicker"><span className="bar"></span>{label}</div>
       <div className="chapter-cols">
         <div className="lead">
           <h2 className="h-lg">{lead}</h2>
@@ -84,7 +83,7 @@ const Chapter = ({ n, id, label, lead, note, children }) => (
         </div>
       </div>
     </div>
-    <div style={{ marginTop: 'clamp(32px,5vw,60px)', display: 'flex', flexDirection: 'column', gap: 'clamp(28px,4vw,52px)' }}>
+    <div style={{ marginTop: 'clamp(36px,4vw,52px)', display: 'flex', flexDirection: 'column', gap: 'clamp(24px,3vw,40px)' }}>
       {children}
     </div>
   </section>
@@ -110,16 +109,136 @@ const NextCase = ({ to, name, kicker }) => (
 
 const CaseHero = ({ c }) => (
   <header className="case-hero wrap">
-    <a className="back" href="index.html#work">← All work</a>
-    <div className="kicker reveal" style={{ marginBottom: 26 }}><span className="idx" style={{ color: 'inherit' }}>{c.caseNo}</span><span className="bar"></span>{c.company}{c.tagline ? ` · ${c.tagline}` : ''}</div>
+    <nav className="crumbs" aria-label="Breadcrumb">
+      <a href="index.html#work">All work</a>
+      <span className="crumb-sep" aria-hidden="true">/</span>
+      <span className="crumb-here" aria-current="page">{c.company}</span>
+    </nav>
     {c.comingSoon && <div className="soon-banner reveal"><span className="soon-dot"></span>Case study in progress - more coming soon</div>}
     <h1 className="h-xl reveal" style={{ maxWidth: '15em' }}>{c.title}</h1>
-    <p className="lede reveal" style={{ marginTop: 'clamp(24px,3vw,38px)', maxWidth: '26em' }}>{c.dek}</p>
-    <div className="hero-meta reveal" style={{ marginTop: 'clamp(34px,5vw,60px)' }}>
+    <p className="lede reveal" style={{ marginTop: 'clamp(12px,1.4vw,18px)', maxWidth: '26em' }}>{c.dek}</p>
+    <div className="hero-meta reveal" style={{ marginTop: 'clamp(26px,3.5vw,44px)' }}>
       {c.meta.map((m, i) => <div className="cell" key={i}><div className="k">{m[0]}</div><div className="v">{m[1]}</div></div>)}
     </div>
   </header>
 );
+
+// ---------- case navigation ----------
+// Sticky bar under the site nav: lists the chapters, highlights the one being read,
+// and shows progress through the case. On small screens it collapses to the current
+// chapter, with a tap-to-open list.
+const CASE_NAV_CSS = [
+  '.case-nav { position: sticky; z-index: 70; margin-top: clamp(4px, 1vw, 12px); background: color-mix(in srgb, var(--paper) 90%, transparent); -webkit-backdrop-filter: saturate(1.4) blur(12px); backdrop-filter: saturate(1.4) blur(12px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }',
+  '.case-nav-inner { display: flex; align-items: center; min-height: 50px; }',
+  '.case-nav-list { list-style: none; margin: 0 0 0 -10px; padding: 0; align-self: stretch; display: flex; gap: clamp(8px, 1.4vw, 20px); overflow-x: auto; scrollbar-width: none; }',
+  '.case-nav-list li { display: flex; }',
+  '.case-nav-list a { flex: 1; min-width: 92px; align-items: center; justify-content: center; padding-left: 10px; padding-right: 10px; }',
+  '.cn-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; overflow: hidden; }',
+  '.cn-bar i { display: block; height: 100%; background: var(--accent); transform-origin: left center; transition: transform .25s ease; }',
+  '.case-nav-list::-webkit-scrollbar { display: none; }',
+  '.case-nav a { position: relative; display: inline-flex; align-items: baseline; gap: 8px; white-space: nowrap; padding: 14px 0; font-family: var(--font-mono); font-size: 12.5px; letter-spacing: 0.04em; color: var(--ink-3); transition: color .2s; }',
+  '.case-nav a:hover { color: var(--ink); }',
+  '.case-nav a.done { color: var(--ink-2); }',
+  '.case-nav a.active { color: var(--ink); }',
+  '.case-nav.is-stuck { border-top-color: transparent; }',
+  '.case-nav .cn-n { font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); }',
+  '.case-nav a.active .cn-n { color: var(--accent-text); }',
+  '.case-nav-compact { display: none; }',
+  '.case-nav-progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; display: none; gap: 4px; pointer-events: none; }',
+  '.case-nav-progress span { flex: 1; height: 2px; overflow: hidden; background: var(--line); }',
+  '.case-nav-progress i { display: block; height: 100%; background: var(--accent); transform-origin: left center; transition: transform .1s linear; }',
+  '.chapter { scroll-margin-top: 130px; }',
+  '@media (max-width: 820px) {',
+  '  .case-nav-list { display: none; }',
+  '  .case-nav-progress { display: flex; }',
+  '  .case-nav-compact { display: flex; align-items: center; gap: 12px; width: 100%; padding: 13px 0; background: none; border: 0; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }',
+  '  .case-nav-compact .cn-t { flex: 1; min-width: 0; font-family: var(--font-mono); font-size: 12.5px; letter-spacing: 0.04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }',
+  '  .cn-caret { font-size: 12px; color: var(--ink-3); transition: transform .2s; }',
+  '  .cn-caret.up { transform: rotate(180deg); }',
+  '  .case-nav-menu { list-style: none; margin: 0; padding-top: 0; padding-bottom: 10px; }',
+  '  .case-nav-menu a { display: flex; width: 100%; padding: 11px 0; border-radius: 0; border-top: 1px solid var(--line); }',
+  '  .chapter { scroll-margin-top: 120px; }',
+  '}',
+  '@media (prefers-reduced-motion: reduce) { .case-nav-progress i, .cn-bar i, .case-nav a { transition: none; } }',
+].join('\n');
+
+const CaseNav = ({ items }) => {
+  const [active, setActive] = React.useState(-1);
+  const [fills, setFills] = React.useState(items.map(() => 0));
+  const [top, setTop] = React.useState(0);
+  const [open, setOpen] = React.useState(false);
+  const [stuck, setStuck] = React.useState(false);
+  const navRef = React.useRef(null);
+
+  React.useEffect(() => {
+    const siteNav = document.querySelector('.nav');
+    const onScroll = () => {
+      const h = siteNav ? siteNav.getBoundingClientRect().height : 0;
+      setTop(h);
+      if (navRef.current) setStuck(navRef.current.getBoundingClientRect().top <= h + 1);
+      const line = h + Math.max(140, window.innerHeight * 0.35);
+      let a = -1;
+      items.forEach((_, i) => {
+        const el = document.getElementById('ch' + (i + 1));
+        if (el && el.getBoundingClientRect().top <= line) a = i;
+      });
+      setActive(a);
+      const y = window.scrollY + line;
+      const secs = items.map((_, i) => document.getElementById('ch' + (i + 1)));
+      setFills(secs.map((el, i) => {
+        if (!el) return 0;
+        const start = el.getBoundingClientRect().top + window.scrollY;
+        const next = secs[i + 1];
+        const end = next
+          ? next.getBoundingClientRect().top + window.scrollY
+          : el.getBoundingClientRect().bottom + window.scrollY - window.innerHeight + line;
+        return Math.min(1, Math.max(0, (y - start) / Math.max(1, end - start)));
+      }));
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, [items]);
+
+  const jump = (i) => (e) => {
+    e.preventDefault();
+    setOpen(false);
+    const el = document.getElementById('ch' + (i + 1));
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    history.replaceState(null, '', '#ch' + (i + 1));
+  };
+  const num = (i) => String(i + 1).padStart(2, '0');
+  const link = (t, i, withNum) => (
+    <a href={'#ch' + (i + 1)} onClick={jump(i)}
+      className={i === active ? 'active' : (i < active ? 'done' : '')}
+      aria-current={i === active ? 'step' : undefined}>
+      {withNum && <span className="cn-n">{num(i)}</span>}{t}
+      {!withNum && <span className="cn-bar"><i style={{ transform: i === active ? 'scaleX(1)' : 'scaleX(0)' }} /></span>}
+    </a>
+  );
+
+  return (
+    <nav ref={navRef} className={'case-nav' + (stuck ? ' is-stuck' : '')} style={{ top: top }} aria-label="Case study sections">
+      <style>{CASE_NAV_CSS}</style>
+      <div className="wrap case-nav-inner">
+        <ol className="case-nav-list">{items.map((t, i) => <li key={t}>{link(t, i, false)}</li>)}</ol>
+        <button type="button" className="case-nav-compact" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
+          <span className="cn-n">{num(Math.max(active, 0))} / {num(items.length - 1)}</span>
+          <span className="cn-t">{items[Math.max(active, 0)]}</span>
+          <span className={'cn-caret' + (open ? ' up' : '')} aria-hidden="true">▾</span>
+        </button>
+      </div>
+      {open && <ol className="wrap case-nav-menu">{items.map((t, i) => <li key={t}>{link(t, i, true)}</li>)}</ol>}
+      <div className="case-nav-progress" aria-hidden="true">
+        {fills.map((f, i) => <span key={i}><i style={{ transform: 'scaleX(' + f + ')' }} /></span>)}
+      </div>
+    </nav>
+  );
+};
 
 // ============================================================
 // ZILLOW
@@ -130,13 +249,12 @@ const ZillowCase = () => {
     title: "Re-architecting sign-in for a housing super-app.",
     dek: "Zillow's sign-in experience needed a major upgrade to become a Housing Super App. At the time, it quietly hurt customers.",
     meta: [['Role', 'Director of Design'], ['Team', '4 designers · 17 PMs · 50+ eng'], ['Scope', 'Onboarding · Product Communications · Authentication · Information Architecture']],
-    toc: ['The challenge', 'Where we were', 'Best practices', 'A recommendation', 'Creating momentum'],
+    toc: ['Challenge', 'Audit', 'Best practices', 'Recommendation', 'Momentum'],
   };
   return (
     <div data-screen-label="case-zillow">
       <CaseHero c={c} />
-
-      <div className="wrap"><hr className="rule" /></div>
+      <CaseNav items={c.toc} />
 
       <Chapter n="01" id="ch1" label="The challenge"
         lead="Zillow's unconventional sign-in helped in the short term."
@@ -329,11 +447,12 @@ const HubspotCase = () => {
     title: "Helping small business marketers grow on their own.",
     dek: "How I led a team to solve for customer, product, and organizational problems to help SMB marketers onboard to CMS Hub in one day, not three months.",
     meta: [['Role', 'Senior Manager of Design'], ['Team', '7 designers · 1 UXR · 3 leads'], ['Scope', 'CMS Hub editor · onboarding · blog · developer experience']],
-    toc: ['Context', 'The user', 'The problems', 'Solutions', 'Impact'],
+    toc: ['Context', 'User', 'Problems', 'Solutions', 'Impact'],
   };
   return (
     <div data-screen-label="case-hubspot">
       <CaseHero c={c} />
+      <CaseNav items={c.toc} />
 
       <Chapter n="01" id="ch1" label="Setting context"
         lead="HubSpot helps companies grow better."
@@ -403,19 +522,19 @@ const HubspotCase = () => {
         </div>
         <div className="subsec reveal">
           <h3 className="h-sub">3 months to onboard</h3>
-          <p className="note" style={{ marginTop: 7, marginBottom: 26 }}>Meerah would have many points of contact and pay additional fees, taking precious time to find help.</p>
+          <p className="note" style={{ marginTop: 6, marginBottom: 24 }}>Meerah would have many points of contact and pay additional fees, taking precious time to find help.</p>
           <Shot src={ART + 'onboarding-journey.png'} kind="plate" alt="A 38-slide deck mapping HubSpot's CMS onboarding journey, annotated with every hand-off: a $500 consulting fee, Sales, HubSpot Consultant, and repeated Support touch-points." />
         </div>
-        <div className="split" style={{ marginTop: 'clamp(40px, 5vw, 64px)' }}>
+        <div className="split" style={{ marginTop: 'clamp(12px, 1.5vw, 20px)' }}>
           <div className="reveal">
             <h3 className="h-sub">A blog built for developers</h3>
-            <p className="note" style={{ marginTop: 7 }}>To change a post, Meerah needed to understand HubL, layouts, and partials. That's not a content tool. It's a codebase.</p>
+            <p className="note" style={{ marginTop: 6 }}>To change a post, Meerah needed to understand HubL, layouts, and partials. That's not a content tool. It's a codebase.</p>
           </div>
           <Shot src={ART + 'img-094.jpg'} kind="browser" url="design-manager · blog-index.html" />
         </div>
-        <div className="subsec reveal" style={{ marginTop: 'clamp(40px, 5vw, 64px)' }}>
+        <div className="subsec reveal" style={{ marginTop: 'clamp(12px, 1.5vw, 20px)' }}>
           <h3 className="h-sub">A hard editor</h3>
-          <p className="note" style={{ marginTop: 14, marginBottom: 26 }}>All confirmed through research.</p>
+          <p className="note" style={{ marginTop: 6, marginBottom: 24 }}>All confirmed through research.</p>
           <div className="hard-editor">
             <Shot src={ART + 'hs-editor.png'} kind="browser" url="app.hubspot.com · page editor" alt="HubSpot's drag-and-drop page editor: a dense panel of modules and nested columns a marketer has to navigate to make a change." />
             <div>
@@ -432,7 +551,7 @@ const HubspotCase = () => {
             </div>
           </div>
         </div>
-        <div className="subsec reveal" style={{ marginTop: 'clamp(64px, 9vw, 120px)' }}>
+        <div className="subsec reveal" style={{ marginTop: 'clamp(32px, 4vw, 56px)' }}>
           <h2 className="h-lg" style={{ marginBottom: 'clamp(28px, 3vw, 40px)' }}>Org problems</h2>
           <Findings rows={[
             ["A concerned GM", "“How do I know the UX will be at the level I want? I want an A.”"],
@@ -440,10 +559,10 @@ const HubspotCase = () => {
             ["Invisible career bar", "Designers felt they were executing, not deciding, which became an attrition risk."],
           ]} />
         </div>
-        <div className="split narrow-img" style={{ marginTop: 'clamp(40px, 5vw, 64px)' }}>
+        <div className="split narrow-img" style={{ marginTop: 'clamp(12px, 1.5vw, 20px)' }}>
           <div className="reveal">
             <h3 className="h-sub">A concerned GM</h3>
-            <p className="note" style={{ marginTop: 16 }}>HubSpot couldn't agree on what “good” meant. I wrote a problem doc and partnered with the incredible Rosie Osire (UXR) to create Grading Research, a triangulated, A–F read on whether customers could actually get the value they paid for. It rolled out company-wide.</p>
+            <p className="note" style={{ marginTop: 8 }}>HubSpot couldn't agree on what “good” meant. I wrote a problem doc and partnered with the incredible Rosie Osire (UXR) to create Grading Research, a triangulated, A–F read on whether customers could actually get the value they paid for. It rolled out company-wide.</p>
             <div style={{ marginTop: 22 }}>
               <Report rows={[
                 { task: 'Select a theme', grade: 'B' },
@@ -464,9 +583,9 @@ const HubspotCase = () => {
             </div>
           </div>
         </div>
-        <div className="subsec reveal" style={{ marginTop: 'clamp(40px, 5vw, 64px)' }}>
+        <div className="subsec reveal" style={{ marginTop: 'clamp(12px, 1.5vw, 20px)' }}>
           <h3 className="h-sub">Low UX morale</h3>
-          <p className="note" style={{ marginTop: 14, marginBottom: 26 }}>Make one-pagers and design strategy artifacts standard to define and influence how we make product.</p>
+          <p className="note" style={{ marginTop: 6, marginBottom: 24 }}>Make one-pagers and design strategy artifacts standard to define and influence how we make product.</p>
           <div className="morale-artifacts">
             <figure className="onepager reveal">
             <div className="onepager-head">
@@ -504,9 +623,9 @@ const HubspotCase = () => {
             </div>
           </div>
         </div>
-        <div className="subsec reveal" style={{ marginTop: 'clamp(40px, 5vw, 64px)' }}>
+        <div className="subsec reveal" style={{ marginTop: 'clamp(12px, 1.5vw, 20px)' }}>
           <h3 className="h-sub">Invisible career bar</h3>
-          <p className="note" style={{ marginTop: 14, marginBottom: 26 }}>Have regular career discussions grounded in role expectations and a documented growth framework.</p>
+          <p className="note" style={{ marginTop: 6, marginBottom: 24 }}>Have regular career discussions grounded in role expectations and a documented growth framework.</p>
           <div className="credit-wrap">
             <Shot src={ART + 'career-framework.png'} kind="plate" alt="A documented growth framework: an IC career-pathways matrix, an individual career roadmap, and an impact-over-time progression chart." />
             <div className="credit-tag">
@@ -530,9 +649,9 @@ const HubspotCase = () => {
             ["An easier editor", "Inline editing and content blocks let marketers ship changes without a developer."],
           ]} />
         </div>
-        <div className="subsec reveal" style={{ marginTop: 'clamp(40px, 5vw, 64px)' }}>
+        <div className="subsec reveal" style={{ marginTop: 'clamp(12px, 1.5vw, 20px)' }}>
           <h3 className="h-sub">Easy onboarding</h3>
-          <p className="note" style={{ marginTop: 14, marginBottom: 'clamp(28px, 3.5vw, 44px)' }}>We first bet on a website importer, then killed it; we couldn't import unstructured data. The opposite bet won: enable Meerah to build on her own, and three moves turned a three-month, multi-hand-off setup into a guided first day. A curated marketplace of themes and templates gives her a designed starting point instead of a blank page; conversational onboarding asks a few plain-language questions and tailors the setup to her industry; and guided theme and style settings let her match her brand, with no developer and no ticket.</p>
+          <p className="note" style={{ marginTop: 6, marginBottom: 'clamp(24px, 3vw, 36px)' }}>We first bet on a website importer, then killed it; we couldn't import unstructured data. The opposite bet won: enable Meerah to build on her own, and three moves turned a three-month, multi-hand-off setup into a guided first day. A curated marketplace of themes and templates gives her a designed starting point instead of a blank page; conversational onboarding asks a few plain-language questions and tailors the setup to her industry; and guided theme and style settings let her match her brand, with no developer and no ticket.</p>
           <div className="sol-steps">
             <div className="sol-step">
               <h4 className="sol-step-t">A helpful website theme marketplace</h4>
@@ -575,10 +694,10 @@ const HubspotCase = () => {
             </div>
           </div>
         </div>
-        <div className="subsec reveal split narrow-img" style={{ marginTop: 'clamp(40px, 5vw, 64px)' }}>
+        <div className="subsec reveal split narrow-img" style={{ marginTop: 'clamp(12px, 1.5vw, 20px)' }}>
           <div>
             <h3 className="h-sub">A blog set up for marketers - not developers</h3>
-            <p className="note" style={{ marginTop: 7 }}>Drag-and-drop blog modules and a live preview replaced HubL templates. Research moved the grade from F to A−.</p>
+            <p className="note" style={{ marginTop: 6 }}>Drag-and-drop blog modules and a live preview replaced HubL templates. Research moved the grade from F to A−.</p>
           </div>
           <div className="credit-wrap">
             <Shot src={ART + 'sol-blog-setup-v2.png'} kind="plate" alt="The re-built blog setup: a content editor and a marketer-friendly blog post list with live preview." />
@@ -591,9 +710,9 @@ const HubspotCase = () => {
             </div>
           </div>
         </div>
-        <div className="subsec reveal" style={{ marginTop: 'clamp(40px, 5vw, 64px)' }}>
+        <div className="subsec reveal" style={{ marginTop: 'clamp(12px, 1.5vw, 20px)' }}>
           <h3 className="h-sub">An easier editor</h3>
-          <p className="note" style={{ marginTop: 7, marginBottom: 32 }}>Inline editing and content blocks let marketers change copy, images, and CTAs directly on the page.</p>
+          <p className="note" style={{ marginTop: 6, marginBottom: 24 }}>Inline editing and content blocks let marketers change copy, images, and CTAs directly on the page.</p>
           <div className="credit-wrap">
             <Shot src={ART + 'sol-editor.png'} kind="browser" url="app.hubspot.com/cms/editor" alt="The new drag-and-drop page editor with inline text editing." />
             <div className="credit-tag">
@@ -605,7 +724,7 @@ const HubspotCase = () => {
             </div>
           </div>
         </div>
-        <div className="subsec reveal" style={{ marginTop: 'clamp(64px, 9vw, 120px)' }}>
+        <div className="subsec reveal" style={{ marginTop: 'clamp(32px, 4vw, 56px)' }}>
           <h2 className="h-lg" style={{ marginBottom: 'clamp(28px, 3vw, 40px)' }}>Org solutions</h2>
           <Findings rows={[
             ["Grading Research", "Triangulated insights that communicate experience readiness. PMs could finally prioritize, and it was adopted company-wide."],
@@ -641,8 +760,8 @@ const HubspotCase = () => {
         <div className="split narrow-img" style={{ marginBottom: 'clamp(44px, 6vw, 76px)' }}>
           <div className="reveal">
             <h3 className="h-md">Design Excellence</h3>
-            <p className="note" style={{ marginTop: 16 }}>Five promotions, HubSpot's most diverse design team, and internal talent trying to transfer in. The team nominated me for the 2021 Great Manager Award, one of 25 chosen from 550 nominees.</p>
-            <p className="note" style={{ marginTop: 16 }}>Teams are the work. Build them right and the product follows.</p>
+            <p className="note" style={{ marginTop: 8 }}>Five promotions, HubSpot's most diverse design team, and internal talent trying to transfer in. The team nominated me for the 2021 Great Manager Award, one of 25 chosen from 550 nominees.</p>
+            <p className="note" style={{ marginTop: 8 }}>Teams are the work. Build them right and the product follows.</p>
           </div>
           <Shot src={ART + 'img-144.jpg'} kind="plate" />
         </div>
