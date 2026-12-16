@@ -139,7 +139,7 @@ const CASE_NAV_CSS = [
   '.case-nav a { position: relative; display: inline-flex; align-items: baseline; gap: 8px; white-space: nowrap; padding: 14px 0; font-family: var(--font-mono); font-size: 12.5px; letter-spacing: 0.04em; color: var(--ink-3); transition: color .2s; }',
   '.case-nav a:hover { color: var(--ink); }',
   '.case-nav a.done { color: var(--ink-2); }',
-  '.case-nav a.active { color: var(--ink); }',
+  '.case-nav a.active { color: var(--ink); font-weight: 600; }',
   '.case-nav.is-stuck { border-top-color: transparent; }',
   '.case-nav .cn-n { font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); }',
   '.case-nav a.active .cn-n { color: var(--accent-text); }',
