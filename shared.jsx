@@ -107,8 +107,16 @@ const Shot = ({ src, kind = 'plate', url, no, cap, capBold, alt = '', style, img
 // ============================================================
 const Nav = ({ current }) => (
   <nav className="nav">
-    <a className="nav-brand" href="index.html">
-      <b>LOE LEE</b>
+    <a className="nav-brand" href="index.html" aria-label="Loe Lee, home">
+      <span className="lm">
+        <svg className="lm-icon" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#1C1815" />
+          <rect x="9" y="7" width="5" height="18" fill="#FFFFFF" />
+          <rect x="9" y="20" width="14" height="5" fill="#FFFFFF" />
+          <circle cx="20.5" cy="13" r="3.2" fill="#E14F3D" />
+        </svg>
+        <span className="lm-word">Loe Lee</span>
+      </span>
     </a>
     <div className="nav-links">
       <details className="nav-group nav-portfolio">
