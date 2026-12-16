@@ -130,9 +130,9 @@ const CaseHero = ({ c }) => (
 const CASE_NAV_CSS = [
   '.case-nav { position: sticky; z-index: 70; margin-top: clamp(4px, 1vw, 12px); background: color-mix(in srgb, var(--paper) 90%, transparent); -webkit-backdrop-filter: saturate(1.4) blur(12px); backdrop-filter: saturate(1.4) blur(12px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }',
   '.case-nav-inner { display: flex; align-items: center; min-height: 50px; }',
-  '.case-nav-list { list-style: none; margin: 0 0 0 -10px; padding: 0; align-self: stretch; display: flex; gap: clamp(8px, 1.4vw, 20px); overflow-x: auto; scrollbar-width: none; }',
+  '.case-nav-list { list-style: none; margin: 0 0 0 -16px; padding: 0; align-self: stretch; display: flex; gap: clamp(4px, 1vw, 12px); overflow-x: auto; scrollbar-width: none; }',
   '.case-nav-list li { display: flex; }',
-  '.case-nav-list a { flex: 1; min-width: 92px; align-items: center; justify-content: center; padding-left: 10px; padding-right: 10px; }',
+  '.case-nav .case-nav-list a { align-items: center; justify-content: center; padding: 14px 16px; }',
   '.cn-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; overflow: hidden; }',
   '.cn-bar i { display: block; height: 100%; background: var(--accent); transform-origin: left center; transition: transform .25s ease; }',
   '.case-nav-list::-webkit-scrollbar { display: none; }',
