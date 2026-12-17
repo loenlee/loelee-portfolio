@@ -1179,3 +1179,20 @@ img { display: block; max-width: 100%; }
 .nav-brand .lm { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); }
 .nav-brand .lm-icon { display: block; flex: 0 0 auto; width: 32px; height: 32px; }
 .nav-brand .lm-word { font-family: var(--font-display); font-weight: 620; font-size: 24px; line-height: 1; letter-spacing: -0.03em; text-transform: none; font-variation-settings: "opsz" 40, "SOFT" 60, "WONK" 1; }
+
+/* Type cleanup: one small-label style (matches top nav + section bar) */
+.crumbs { font-size: 12.5px; letter-spacing: 0.04em; text-transform: none; }
+
+/* Case hero: role line + scope tags */
+.hero-facts { margin-top: clamp(22px, 3vw, 36px); display: flex; flex-direction: column; gap: 14px; }
+.hero-role { margin: 0; font-size: 16px; line-height: 1.5; color: var(--ink-2); }
+.hero-role b { font-weight: 500; color: var(--ink); }
+.hero-role .sep { margin: 0 10px; color: var(--ink-3); }
+.hero-tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.hero-tags li { font-family: var(--font-mono); font-size: 12.5px; letter-spacing: 0.04em; color: var(--ink-2); padding: 5px 11px; border: 1px solid var(--line-2); border-radius: 999px; }
+
+/* Type cleanup, deeper in case studies */
+.chapter .stats .s .cap { font-family: var(--font-sans); font-size: 15px; line-height: 1.45; letter-spacing: 0; text-transform: none; color: var(--ink-2); }
+.chapter .stats .s .cap::first-letter { text-transform: uppercase; }
+.chapter .label, .chapter .authmap-count, .principle-brand { font-family: var(--font-mono); font-size: 12.5px; font-weight: 400; letter-spacing: 0.04em; text-transform: none; color: var(--ink-3); }
+.chapter .authmap-n, .chapter .findings .fn { font-family: var(--font-mono); font-size: 12.5px; letter-spacing: 0.04em; color: var(--ink-3); }
