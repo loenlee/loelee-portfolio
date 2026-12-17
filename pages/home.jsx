@@ -44,7 +44,7 @@ const Hero = () => (
             I lead diverse<br />winning <span className="accent">teams.</span>
           </h1>
           <p className="lede reveal" style={{ marginTop: 'clamp(14px,2vw,24px)', maxWidth: '24em' }}>
-            I lead autonomous teams and ship AI powered experiences customers and businesses love.
+            I ship AI-powered experiences customers and businesses love.
           </p>
         </div>
         <figure className="hero-portrait reveal">
