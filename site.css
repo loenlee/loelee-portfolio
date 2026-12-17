@@ -1238,3 +1238,7 @@ body { line-height: 1.5; }
 /* Work list tags: neutral outlined, same as case study scope tags */
 #work .chip { background: transparent !important; color: var(--ink-2) !important; border: 1px solid var(--line-2) !important; font-family: var(--font-mono); font-size: 12.5px; font-weight: 400; letter-spacing: 0.04em; text-transform: none; }
 #work .chip::before, #work .chip::after { display: none !important; }
+
+/* Numbered lists: neutral numbers, no rainbow */
+.belief .n { color: var(--ink-3) !important; }
+.coach-tag { color: var(--ink-2) !important; }
