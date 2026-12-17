@@ -149,6 +149,18 @@ const CASE_NAV_CSS = [
   '.case-nav-progress span { flex: 1; height: 2px; overflow: hidden; background: var(--line); }',
   '.case-nav-progress i { display: block; height: 100%; background: var(--accent); transform-origin: left center; transition: transform .1s linear; }',
   '.chapter { scroll-margin-top: 130px; }',
+  '.case-rail { display: none; }',
+  '@media (min-width: 1100px) {',
+  '  .case-nav { display: none; }',
+  '  main.page { padding-left: max(0px, calc(250px - (100vw - 1180px) / 2)); }',
+  '  .case-rail { display: block; position: fixed; left: 32px; top: 50%; transform: translateY(-50%); width: 180px; z-index: 60; opacity: 0; pointer-events: none; transition: opacity .25s; font-family: var(--font-mono); font-size: 12.5px; letter-spacing: 0.04em; }',
+  '  .case-rail.show { opacity: 1; pointer-events: auto; }',
+  '  .case-rail ol { list-style: none; margin: 0; padding: 0; }',
+  '  .case-rail a { display: block; padding: 9px 0 9px 16px; border-left: 1px solid var(--line-2); color: var(--ink-3); transition: color .2s; }',
+  '  .case-rail a:hover { color: var(--ink); }',
+  '  .case-rail a.active { color: var(--ink); font-weight: 600; border-left: 2px solid var(--accent); padding-left: 15px; }',
+  '  .chapter { scroll-margin-top: 100px; }',
+  '}',
   '@media (max-width: 820px) {',
   '  .case-nav-list { display: none; }',
   '  .case-nav-progress { display: flex; }',
@@ -169,6 +181,7 @@ const CaseNav = ({ items }) => {
   const [top, setTop] = React.useState(0);
   const [open, setOpen] = React.useState(false);
   const [stuck, setStuck] = React.useState(false);
+  const [past, setPast] = React.useState(false);
   const navRef = React.useRef(null);
 
   React.useEffect(() => {
@@ -184,6 +197,8 @@ const CaseNav = ({ items }) => {
         if (el && el.getBoundingClientRect().top <= line) a = i;
       });
       setActive(a);
+      const lastEl = document.getElementById('ch' + items.length);
+      setPast(lastEl ? lastEl.getBoundingClientRect().bottom < line : false);
       const y = window.scrollY + line;
       const secs = items.map((_, i) => document.getElementById('ch' + (i + 1)));
       setFills(secs.map((el, i) => {
@@ -223,6 +238,10 @@ const CaseNav = ({ items }) => {
   );
 
   return (
+    <>
+    <nav className={'case-rail' + (active >= 0 && !past ? ' show' : '')} aria-label="Case study sections, side">
+      <ol>{items.map((t, i) => <li key={t}><a href={'#ch' + (i + 1)} onClick={jump(i)} className={i === active ? 'active' : ''} aria-current={i === active ? 'step' : undefined}>{t}</a></li>)}</ol>
+    </nav>
     <nav ref={navRef} className={'case-nav' + (stuck ? ' is-stuck' : '')} style={{ top: top }} aria-label="Case study sections">
       <style>{CASE_NAV_CSS}</style>
       <div className="wrap case-nav-inner">
@@ -238,6 +257,7 @@ const CaseNav = ({ items }) => {
         {fills.map((f, i) => <span key={i}><i style={{ transform: 'scaleX(' + f + ')' }} /></span>)}
       </div>
     </nav>
+    </>
   );
 };
 
