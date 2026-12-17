@@ -41,20 +41,15 @@ const Hero = () => (
         <div className="hero-copy">
           <div className="kicker reveal"><span className="bar"></span>Portfolio</div>
           <h1 className="display reveal" style={{ marginTop: 30 }}>
-            I grow diverse<br />winning <span className="accent">teams.</span>
+            I lead diverse<br />winning <span className="accent">teams.</span>
           </h1>
           <p className="lede reveal" style={{ marginTop: 'clamp(14px,2vw,24px)', maxWidth: '24em' }}>
-            I build autonomous teams and ship AI powered experiences customers and businesses love. I also coach on the side.
+            I lead autonomous teams and ship AI powered experiences customers and businesses love.
           </p>
         </div>
         <figure className="hero-portrait reveal">
           <img src={ART + 'loe-portrait-bw-clean.jpg'} alt="Portrait of Loe Lee" loading="eager" />
         </figure>
-      </div>
-      <div className="hero-meta reveal">
-        <div className="cell"><div className="k">Now</div><div className="v">Sr. Manager of Design at Vanta</div></div>
-        <div className="cell"><div className="k">Before</div><div className="v">Zillow · HubSpot · Webflow</div></div>
-        <div className="cell"><div className="k">This site</div><div className="v">My work and my values</div></div>
       </div>
     </div>
   </header>
