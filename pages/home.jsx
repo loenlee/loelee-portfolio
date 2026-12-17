@@ -203,23 +203,6 @@ const Words = () => (
           </div>
         ))}
       </div>
-
-      <div className="reveal" style={{ marginTop: 'clamp(64px,9vw,120px)', marginBottom: 'clamp(32px,4vw,48px)' }}>
-        <div className="kicker" style={{ marginBottom: 24 }}><span className="bar"></span>Thought leadership</div>
-        <h2 className="h-xl">How I manage.</h2>
-      </div>
-      <div className="writing-list">
-        {ARTICLES.map((a, i) => (
-          <a className="writing-item reveal" key={i} href={a.href} target="_blank" rel="noreferrer">
-            <span className="w-no">{String(i + 1).padStart(2, '0')}</span>
-            <span className="w-main">
-              <span className="w-title">{a.title}</span>
-              <span className="w-desc">{a.desc}</span>
-            </span>
-            <span className="w-src">{a.src}<span className="w-arrow"> ↗</span></span>
-          </a>
-        ))}
-      </div>
     </div>
   </section>
 );
