@@ -129,6 +129,7 @@ const Nav = ({ current }) => (
           <a href="zillow.html" className={current === 'zillow' ? 'active' : ''}>Zillow</a>
         </div>
       </details>
+      <a href="index.html#build" className="nav-flat">How I build</a>
       <a href="index.html#vanta" className="nav-flat">Leadership style</a>
       <a href="coaching.html" className="nav-flat">Coaching</a>
       <details className="nav-group nav-burger-menu">
@@ -142,6 +143,7 @@ const Nav = ({ current }) => (
           <a href="vanta.html" className={current === 'vanta' ? 'active' : ''}>Vanta</a>
           <a href="zillow.html" className={current === 'zillow' ? 'active' : ''}>Zillow</a>
           <span className="nav-group-sep" role="separator"></span>
+          <a href="index.html#build">How I build</a>
           <a href="index.html#vanta">Leadership style</a>
           <a href="coaching.html">Coaching</a>
         </div>
