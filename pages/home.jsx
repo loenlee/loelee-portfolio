@@ -243,7 +243,7 @@ const HowIBuild = () => (
   <section className="section" id="build">
     <div className="wrap">
       <div className="kicker reveal" style={{ marginBottom: 24 }}><span className="bar"></span>How I build</div>
-      <h2 className="h-xl reveal">AI in every step.<br />People in every decision.</h2>
+      <h2 className="h-xl reveal">AI in every step.</h2>
       <p className="note reveal" style={{ marginTop: 14, maxWidth: '40em' }}>How I take a product from customer problem to production, and keep it improving after launch.</p>
       <ol className="build-steps">
         {BUILD_STEPS.map(([t, d], i) => (
@@ -267,8 +267,6 @@ const HomePage = () => (
     <div className="wrap"><hr className="rule" /></div>
     <WhyVanta />
     <Words />
-    <div className="wrap"><hr className="rule" /></div>
-    <Coaching />
   </>
 );
 
