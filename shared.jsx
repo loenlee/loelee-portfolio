@@ -8,6 +8,16 @@ const ART = 'artifacts/';
 // ---- The two case studies (the deck's spine) ----
 const PROJECTS = [
   {
+    id: 'hubspot',
+    company: 'HubSpot',
+    role: 'Sr. Manager of Design',
+    title: "Helping small business marketers grow on their own.",
+    mode: ['Leading at Scale', 'Launched'],
+    accentVar: '--accent-4',
+    hero: { src: ART + 'img-126.jpg', kind: 'browser', url: 'app.hubspot.com/cms/onboarding' },
+    blurb: "How I led a team to solve for customer, product, and organizational problems to help SMB marketers onboard to CMS Hub in one day, not three months.",
+  },
+  {
     id: 'vanta',
     company: 'Vanta',
     role: 'Sr. Manager of Design',
@@ -17,16 +27,6 @@ const PROJECTS = [
     accentVar: '--accent-2',
     hero: { src: ART + 'vanta-agent.png', kind: 'plate' },
     blurb: "Honing an approach, staffing a team, and championing a fast paced design, build, and evaluation of agents to empower GRC professionals to build trust.",
-  },
-  {
-    id: 'hubspot',
-    company: 'HubSpot',
-    role: 'Sr. Manager of Design',
-    title: "Helping small business marketers grow on their own.",
-    mode: ['Leading at Scale', 'Launched'],
-    accentVar: '--accent-4',
-    hero: { src: ART + 'img-126.jpg', kind: 'browser', url: 'app.hubspot.com/cms/onboarding' },
-    blurb: "How I led a team to solve for customer, product, and organizational problems to help SMB marketers onboard to CMS Hub in one day, not three months.",
   },
   {
     id: 'zillow',
@@ -124,8 +124,8 @@ const Nav = ({ current }) => (
           Portfolio
         </summary>
         <div className="nav-group-menu">
-          <a href="vanta.html" className={current === 'vanta' ? 'active' : ''}>Vanta</a>
           <a href="hubspot.html" className={current === 'hubspot' ? 'active' : ''}>HubSpot</a>
+          <a href="vanta.html" className={current === 'vanta' ? 'active' : ''}>Vanta</a>
           <a href="zillow.html" className={current === 'zillow' ? 'active' : ''}>Zillow</a>
         </div>
       </details>
@@ -138,8 +138,8 @@ const Nav = ({ current }) => (
         </summary>
         <div className="nav-group-menu">
           <span className="nav-group-head">Case studies</span>
-          <a href="vanta.html" className={current === 'vanta' ? 'active' : ''}>Vanta</a>
           <a href="hubspot.html" className={current === 'hubspot' ? 'active' : ''}>HubSpot</a>
+          <a href="vanta.html" className={current === 'vanta' ? 'active' : ''}>Vanta</a>
           <a href="zillow.html" className={current === 'zillow' ? 'active' : ''}>Zillow</a>
           <span className="nav-group-sep" role="separator"></span>
           <a href="index.html#vanta">Leadership style</a>
@@ -154,13 +154,12 @@ const Footer = () => (
   <footer className="footer">
     <div className="fwrap">
       <div className="label" style={{ color: 'rgba(236,232,224,0.55)', marginBottom: 28 }}>Thank you for your feedback, comments, questions.</div>
-      <h2 className="big">I grow diverse<br />winning <span className="accent">teams.</span></h2>
       <div className="frow">
         <div className="links">
           <a className="solid" href="https://calendar.app.google/TQMR98MPxVFSSk7L7" target="_blank" rel="noreferrer">Book a 30-min intro call ↗</a>
           <a className="solid" href="https://www.linkedin.com/in/loelee" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-          <a href="vanta.html">Vanta</a>
           <a href="hubspot.html">HubSpot</a>
+          <a href="vanta.html">Vanta</a>
           <a href="zillow.html">Zillow</a>
           <a href="index.html#vanta">Leadership style</a>
           <a href="coaching.html">Coaching</a>
