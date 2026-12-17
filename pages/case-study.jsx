@@ -117,8 +117,9 @@ const CaseHero = ({ c }) => (
     {c.comingSoon && <div className="soon-banner reveal"><span className="soon-dot"></span>Case study in progress - more coming soon</div>}
     <h1 className="h-xl reveal" style={{ maxWidth: '15em' }}>{c.title}</h1>
     <p className="lede reveal" style={{ marginTop: 'clamp(12px,1.4vw,18px)', maxWidth: '26em' }}>{c.dek}</p>
-    <div className="hero-meta reveal" style={{ marginTop: 'clamp(26px,3.5vw,44px)' }}>
-      {c.meta.map((m, i) => <div className="cell" key={i}><div className="k">{m[0]}</div><div className="v">{m[1]}</div></div>)}
+    <div className="hero-facts reveal">
+      <p className="hero-role"><b>{c.meta[0][1]}</b><span className="sep">·</span>{c.meta[1][1]}</p>
+      <ul className="hero-tags">{c.meta[2][1].split(' · ').map((t) => <li key={t}>{t}</li>)}</ul>
     </div>
   </header>
 );
