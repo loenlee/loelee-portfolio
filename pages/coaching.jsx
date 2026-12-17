@@ -163,10 +163,8 @@ const CoachTestimonials = () => (
           const dotColor = dotPalette[i % dotPalette.length];
           return (
             <div className="quote reveal" key={i}>
-              <div className="label" style={{ color, marginBottom: 12 }}>{t.theme}</div>
               <p className="body-q">“{t.quote}”</p>
               <div className="who">
-                <span className="dot" style={{ background: dotColor }}></span>
                 <span><span className="name">{t.who}</span><br /><span className="title">{t.title}</span></span>
               </div>
             </div>
