@@ -1209,3 +1209,9 @@ img { display: block; max-width: 100%; }
 :is(#vanta, #words, #words + .wrap, main.page:has(.coach-price)) .belief .t { font-size: 22px !important; font-weight: 500; line-height: 1.3; letter-spacing: -0.01em; }
 :is(#vanta, #words, #words + .wrap, main.page:has(.coach-price)) :is(.w-no, .field label) { font-family: var(--font-mono); font-size: 12.5px; font-weight: 400; letter-spacing: 0.04em; text-transform: none; }
 :is(#vanta, #words, #words + .wrap, main.page:has(.coach-price)) .field :is(input, select, textarea, option) { font-size: 16px; }
+
+/* Tighter paragraph line spacing, site-wide */
+body { line-height: 1.5; }
+.lede { line-height: 1.22; }
+.note, .body, .fb, .w-desc, .belief-desc, .coach-desc, .coach-tag, .cta-sub, .hero-role, .rd, .principle-d, .tcap, .comic-cap { line-height: 1.45 !important; }
+.body-q { line-height: 1.3 !important; }
