@@ -1242,3 +1242,8 @@ body { line-height: 1.5; }
 /* Numbered lists: neutral numbers, no rainbow */
 .belief .n { color: var(--ink-3) !important; }
 .coach-tag { color: var(--ink-2) !important; }
+
+/* Case hero: room for descenders between title and intro; Vanta teaser closer to tags */
+.case-hero .lede { margin-top: clamp(20px, 2.2vw, 30px) !important; }
+.case-hero:has(+ .wrap .grc-deck) { padding-bottom: 16px; }
+.case-hero + .wrap:has(.grc-deck) { margin-top: 0 !important; }
