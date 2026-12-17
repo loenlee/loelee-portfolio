@@ -438,7 +438,7 @@ const ZillowCase = () => {
       </Chapter>
 
       <Pull>Great work is never done. The story (probably) lives on to this day.</Pull>
-      <NextCase to="vanta" name="Vanta" kicker="Case 01 · hands-on, in flight" />
+      <NextCase to="hubspot" name="HubSpot" kicker="Launched" />
     </div>
   );
 };
@@ -464,7 +464,7 @@ const MEERAH_TOOLS = [
 
 const HubspotCase = () => {
   const c = {
-    caseNo: 'Case 02', company: 'HubSpot', tagline: '',
+    caseNo: 'Case 01', company: 'HubSpot', tagline: '',
     title: "Helping small business marketers grow on their own.",
     dek: "How I led a team to solve for customer, product, and organizational problems to help SMB marketers onboard to CMS Hub in one day, not three months.",
     meta: [['Role', 'Senior Manager of Design'], ['Team', '7 designers · 1 UXR · 3 leads'], ['Scope', 'CMS Hub editor · onboarding · blog · developer experience']],
@@ -788,14 +788,14 @@ const HubspotCase = () => {
         </div>
       </Chapter>
 
-      <NextCase to="zillow" name="Zillow" kicker="Case 03 · in flight" />
+      <NextCase to="vanta" name="Vanta" kicker="Hands-on, in flight" />
     </div>
   );
 };
 
 const VantaCase = () => {
   const c = {
-    caseNo: 'Case 01', company: 'Vanta', tagline: '', comingSoon: true,
+    caseNo: 'Case 02', company: 'Vanta', tagline: '', comingSoon: true,
     title: "Evolving and evaluating Vanta's AI Agent at warp speed.",
     dek: "Honing an approach, staffing a team, and championing a fast paced design, build, and evaluation process to enable Vanta to compete and scale.",
     meta: [['Role', 'Sr. Manager of Product Design'], ['Team', 'Design · design engineering'], ['Scope', 'GRC Agents · Personnel · Issue Management · Access Management']],
@@ -812,7 +812,7 @@ const VantaCase = () => {
         <GrcDeck />
       </div>
       <Pull>This one's still in flight. Check back soon.</Pull>
-      <NextCase to="hubspot" name="HubSpot" kicker="Case 02 · launched" />
+      <NextCase to="zillow" name="Zillow" kicker="In flight" />
     </div>
   );
 };
