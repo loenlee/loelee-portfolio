@@ -1215,3 +1215,7 @@ body { line-height: 1.5; }
 .lede { line-height: 1.22; }
 .note, .body, .fb, .w-desc, .belief-desc, .coach-desc, .coach-tag, .cta-sub, .hero-role, .rd, .principle-d, .tcap, .comic-cap { line-height: 1.45 !important; }
 .body-q { line-height: 1.3 !important; }
+
+/* No all-caps anywhere: one small-label style site-wide */
+:is(.footer .label, .footer .colota, .footer .base, .nav-group-head, .chip, .kicker, .case-meta .label, .read, .nextcase .lbl, .onepager-head, .comic-cap, .urgent-tag, .grc-cap-side) { text-transform: none; letter-spacing: 0.04em; }
+.footer .label { font-size: 12.5px; }
