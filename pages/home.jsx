@@ -195,7 +195,6 @@ const Words = () => (
           <div className="quote reveal" key={i}>
             <p className="body-q">“{t.quote}”</p>
             <div className="who">
-              <span className="dot"></span>
               <span>
                 <span className="name">{t.who}</span><br />
                 <span className="title">{t.title}</span>
