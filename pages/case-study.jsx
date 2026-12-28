@@ -902,7 +902,7 @@ const VantaCase = () => {
         </section>
       </div>
       <div style={{ height: 'clamp(48px,6vw,80px)' }} />
-      <NextCase to="hubspot" name="HubSpot" kicker="Launched" />
+      <NextCase to="hubspot" name="HubSpot" kicker="Leading at scale" />
     </div>
   );
 };
