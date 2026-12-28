@@ -438,7 +438,7 @@ const ZillowCase = () => {
       </Chapter>
 
       <Pull>Great work is never done. The story (probably) lives on to this day.</Pull>
-      <NextCase to="vanta" name="Vanta" kicker="Hands-on" />
+      <NextCase to="vanta" name="Vanta" kicker="Player coach" />
     </div>
   );
 };
@@ -788,7 +788,7 @@ const HubspotCase = () => {
         </div>
       </Chapter>
 
-      <NextCase to="zillow" name="Zillow" kicker="In flight" />
+      <NextCase to="zillow" name="Zillow" kicker="Player coach" />
     </div>
   );
 };
