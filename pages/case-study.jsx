@@ -793,25 +793,115 @@ const HubspotCase = () => {
   );
 };
 
+// Vanta: public overview, with the full case studies behind a password.
+// The password is never stored here: only a PBKDF2 hash of it, checked in the browser.
+const VANTA_PW = { salt: '924f581efc6cab32917eb17f0969a591', hash: '6f049d76f54083b1f8a2f4519aa56b2e12a8d0491a6497afaa564726b79ff708', iterations: 210000 };
+
+const VANTA_CSS = [
+  '.v-rows { display: flex; flex-direction: column; }',
+  '.v-row { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: clamp(28px,4vw,56px); align-items: center; padding: clamp(28px,3.4vw,40px) 0; border-top: 1px solid var(--line); }',
+  '.v-shot { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #ecebe8; box-shadow: 0 18px 40px rgba(28,24,21,.10); }',
+  '.v-shot img { display: block; width: 100%; height: auto; }',
+  '.v-sketch { border-radius: 14px; border: 1px solid var(--line); background: #fff; display: flex; justify-content: center; padding: clamp(18px,2.4vw,28px); }',
+  '.v-sketch img { display: block; width: 72%; height: auto; }',
+  '.v-copy { display: flex; flex-direction: column; gap: 14px; }',
+  '.v-label { font-family: var(--font-mono); font-size: 12.5px; letter-spacing: .04em; color: var(--accent-text); }',
+  '.v-impact { margin: 0; font-family: var(--font-serif, Fraunces, serif); font-size: clamp(24px,2.4vw,30px); line-height: 1.2; color: var(--ink); }',
+  '.v-how { margin: 0; font-size: 17px; line-height: 1.5; color: var(--ink-2); }',
+  '.v-lock { margin-top: clamp(8px,1.5vw,16px); display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: clamp(22px,2.6vw,28px) clamp(22px,2.8vw,32px); border: 1px solid var(--line); border-radius: 14px; background: #fff; }',
+  '.v-lock h2 { margin: 0 0 6px; font-size: 19px; font-weight: 600; line-height: 1.3; }',
+  '.v-lock p { margin: 0; font-size: 15px; color: var(--ink-2); }',
+  '.v-lock form { display: flex; gap: 10px; align-items: center; }',
+  '.v-lock input { font: inherit; font-size: 15px; padding: 12px 14px; border: 1px solid var(--line-2); border-radius: 8px; width: 220px; background: var(--paper); color: var(--ink); }',
+  '.v-lock button { font: inherit; font-size: 15px; font-weight: 600; padding: 12px 20px; border-radius: 8px; border: 0; background: var(--ink); color: var(--paper); cursor: pointer; }',
+  '.v-lock button[disabled] { opacity: .6; cursor: default; }',
+  '.v-err { color: #b3412f !important; margin-top: 6px !important; }',
+  '.v-soon { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; margin-top: 20px; }',
+  '.v-soon div { border: 1px dashed var(--line-2); border-radius: 12px; padding: 18px 20px; }',
+  '.v-soon b { display: block; font-size: 16px; margin-bottom: 4px; }',
+  '.v-soon span { font-size: 14px; color: var(--ink-3); font-family: var(--font-mono); }',
+  '.v-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }',
+  '@media (max-width: 820px) { .v-row { grid-template-columns: 1fr; } .v-row .v-copy { order: 2; } .v-lock { flex-direction: column; align-items: stretch; } .v-lock form { flex-direction: column; align-items: stretch; } .v-lock input { width: auto; } .v-soon { grid-template-columns: 1fr; } }',
+].join('\n');
+
+const vantaCheck = async (pw) => {
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: enc.encode(VANTA_PW.salt), iterations: VANTA_PW.iterations, hash: 'SHA-256' }, key, 256);
+  return Array.from(new Uint8Array(bits)).map((b) => b.toString(16).padStart(2, '0')).join('') === VANTA_PW.hash;
+};
+
 const VantaCase = () => {
-  const c = {
-    caseNo: 'Case 02', company: 'Vanta', tagline: '', comingSoon: true,
-    title: "Evolving and evaluating Vanta's AI Agent at warp speed.",
-    dek: "Honing an approach, staffing a team, and championing a fast paced design, build, and evaluation process to enable Vanta to compete and scale.",
-    meta: [['Role', 'Sr. Manager of Product Design'], ['Team', 'Design · design engineering'], ['Scope', 'GRC Agents · Personnel · Issue Management · Access Management']],
-    toc: ['Coming soon'],
+  const [pw, setPw] = React.useState('');
+  const [status, setStatus] = React.useState('locked');
+  const unlock = async (e) => {
+    e.preventDefault();
+    if (!pw) return;
+    setStatus('checking');
+    let ok = false;
+    try { ok = await vantaCheck(pw); } catch (err) { ok = false; }
+    setStatus(ok ? 'open' : 'error');
+    if (ok) setPw('');
   };
   return (
     <div data-screen-label="case-vanta">
-      <CaseHero c={c} />
-      <div className="wrap reveal" style={{ marginTop: 'clamp(20px,3vw,40px)' }}>
-        <div className="subhead" style={{ marginBottom: 0 }}>A teaser from the work</div>
-        <p className="note" style={{ marginTop: 6, marginBottom: 'clamp(20px,3vw,34px)', maxWidth: '58ch' }}>
-          The full case study is being written. In the meantime, here is a competitive UX review I authored to align engineering, product, and design on agentic workflow design patterns in one day. We like to move fast at Vanta. Page through it.
-        </p>
-        <GrcDeck />
+      <style>{VANTA_CSS}</style>
+      <header className="case-hero wrap">
+        <nav className="crumbs" aria-label="Breadcrumb">
+          <a href="index.html#work">All work</a>
+          <span className="crumb-sep" aria-hidden="true">/</span>
+          <span className="crumb-here" aria-current="page">Vanta</span>
+        </nav>
+        <h1 className="h-xl reveal" style={{ maxWidth: '15em' }}>Getting customers audit-ready, and helping Vanta ship faster.</h1>
+      </header>
+
+      <div className="wrap" style={{ marginTop: 'clamp(28px,3.4vw,44px)' }}>
+        <div className="v-rows">
+          <div className="v-row">
+            <div className="v-shot"><img src={ART + 'vanta-selfserve-home.webp'} alt="Vanta's redesigned agent-forward Home, with a SOC 2 setup checklist" /></div>
+            <div className="v-copy">
+              <div className="v-label">Impact</div>
+              <p className="v-impact">Got first-time customers audit-ready faster by improving activation’s leading indicators.</p>
+              <p className="v-how">More teammate invites, week-one policy adoption and identity-provider connections. I led a five-week discovery sprint and the designers who shipped captive onboarding, designing hands-on alongside them.</p>
+            </div>
+          </div>
+          <div className="v-row">
+            <div className="v-copy">
+              <div className="v-label">Impact</div>
+              <p className="v-impact">Put design, product and engineering on one six-week rhythm.</p>
+              <p className="v-how">I defined design’s place in Vanta’s delivery framework, negotiated it with engineering, product and ops, then rolled it out across the org.</p>
+            </div>
+            <div className="v-sketch"><img src={ART + 'vanta-6plus1-sketch.webp'} alt="Hand-drawn sketch of a designer with three design cards in a box labeled For this cycle" /></div>
+          </div>
+        </div>
+
+        <section className="v-lock" aria-live="polite">
+          {status === 'open' ? (
+            <div style={{ width: '100%' }}>
+              <h2>Thanks for unlocking</h2>
+              <p>The full case studies are on their way.</p>
+              <div className="v-soon">
+                <div><b>Getting first-time customers audit-ready, faster</b><span>Coming soon</span></div>
+                <div><b>Defining design’s place in Vanta’s delivery framework</b><span>Coming soon</span></div>
+              </div>
+            </div>
+          ) : (
+            <>
+              <div>
+                <h2>The full case study is password protected</h2>
+                <p>It includes internal metrics and work in progress. Reach out and I’ll share the password.</p>
+                {status === 'error' && <p className="v-err" role="alert">That password didn’t work. Try again.</p>}
+              </div>
+              <form onSubmit={unlock}>
+                <label htmlFor="vanta-pw" className="v-sr">Password</label>
+                <input id="vanta-pw" type="password" placeholder="Password" autoComplete="current-password" value={pw} onChange={(e) => setPw(e.target.value)} />
+                <button type="submit" disabled={status === 'checking'}>{status === 'checking' ? 'Checking…' : 'Unlock'}</button>
+              </form>
+            </>
+          )}
+        </section>
       </div>
-      <Pull>This one's still in flight. Check back soon.</Pull>
+      <div style={{ height: 'clamp(48px,6vw,80px)' }} />
       <NextCase to="zillow" name="Zillow" kicker="In flight" />
     </div>
   );
