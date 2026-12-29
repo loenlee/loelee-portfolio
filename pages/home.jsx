@@ -231,12 +231,12 @@ const Coaching = () => (
 );
 
 const BUILD_STEPS = [
-  ['Find the real problem', 'An AI insights agent checks qualitative and quantitative signals against customer calls from success and account teams. Partners bring market data, and AI speeds up competitive research.'],
-  ['Write a living brief', 'I draft the product brief from that research, record working sessions with partners, and update it as we go. Every decision is logged.'],
-  ['Give the project a brain', 'A project-specific AI channel holds the brief and its context, so anyone can get answers anytime, however busy the team is.'],
+  ['Find the real problem', 'My agent runs a research playbook: it checks qualitative and quantitative signals against customer calls from success and account teams. Partners bring market data, and it speeds up competitive research.'],
+  ['Write a living brief', 'I draft the product brief from that research, record working sessions with partners, and update it as we go. Every decision is logged, so the brief stays the source of truth for the team and the agent.'],
+  ['Give every job a playbook', 'Instead of a new bot for every project, one agent runs a playbook for each job: the steps, the rules, and what done looks like. Approved templates, scripts and components live in a toolbox it reuses, so nothing starts from scratch.'],
   ['Prototype and validate', 'I prototype with internal tools, pull in current patterns and standards through Mobbin and MCP, run live interviews, check prototypes actually work, and use AI to synthesize themes.'],
-  ['Build and ship in code', 'Working in a cloud dev environment with ChatGPT, I build the real thing, split it into small pull requests our automated review can clear, and ship to production.'],
-  ['Measure, then self-heal', 'We set success metrics up front and monitor them. Next: when the numbers slip, the system works out why and proposes a fix as code. The team reviews and approves.'],
+  ['Build and ship in code', 'Working in a cloud dev environment with ChatGPT, I build the real thing, split it into small pull requests our automated review can clear, and ship to production. The agent checks its own work against the definition of done first.'],
+  ['Measure, then fix the playbook', 'We set success metrics up front and monitor them. When the agent gets something wrong, I fix the playbook it runs on, not the chat, so every project gets better. Next: when the numbers slip, it proposes a fix as code for the team to approve.'],
 ];
 
 const HowIBuild = () => (
@@ -244,7 +244,7 @@ const HowIBuild = () => (
     <div className="wrap">
       <div className="kicker reveal" style={{ marginBottom: 24 }}><span className="bar"></span>How I build</div>
       <h2 className="h-xl reveal">AI in every step.</h2>
-      <p className="note reveal" style={{ marginTop: 14, maxWidth: '40em' }}>How I take a product from customer problem to production, and keep it improving after launch.</p>
+      <p className="note reveal" style={{ marginTop: 14, maxWidth: '40em' }}>How I take a product from customer problem to production with one AI agent: a playbook for each job, a toolbox of approved work, and a clear bar for what done looks like.</p>
       <ol className="build-steps">
         {BUILD_STEPS.map(([t, d], i) => (
           <li className="build-step reveal" key={t}>
