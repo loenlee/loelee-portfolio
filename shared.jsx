@@ -21,7 +21,7 @@ const PROJECTS = [
     id: 'hubspot',
     company: 'HubSpot',
     role: 'Sr. Manager of Design',
-    title: "Helping small business marketers grow on their own.",
+    title: "Leading teams to help SMB marketers onboard to CMS Hub in one day, not three months.",
     mode: ['Leading at Scale'],
     accentVar: '--accent-4',
     hero: { src: ART + 'img-126.jpg', kind: 'browser', url: 'app.hubspot.com/cms/onboarding' },
