@@ -465,7 +465,7 @@ const MEERAH_TOOLS = [
 const HubspotCase = () => {
   const c = {
     caseNo: 'Case 02', company: 'HubSpot', tagline: '',
-    title: "Helping small business marketers grow on their own.",
+    title: "Leading teams to help SMB marketers onboard to CMS Hub in one day, not three months.",
     dek: "How I led a team to solve for customer, product, and organizational problems to help SMB marketers onboard to CMS Hub in one day, not three months.",
     meta: [['Role', 'Senior Manager of Design'], ['Team', '7 designers · 1 UXR · 3 leads'], ['Scope', 'CMS Hub editor · onboarding · blog · developer experience']],
     toc: ['Context', 'User', 'Problems', 'Solutions', 'Impact'],
@@ -795,61 +795,44 @@ const HubspotCase = () => {
 
 // Vanta: public overview, with the full case studies behind a password.
 // The password is never stored here: only a PBKDF2 hash of it, checked in the browser.
+// The case studies themselves are encrypted with the same password (AES-GCM, key from PBKDF2).
 const VANTA_PW = { salt: '924f581efc6cab32917eb17f0969a591', hash: '6f049d76f54083b1f8a2f4519aa56b2e12a8d0491a6497afaa564726b79ff708', iterations: 210000 };
 
 const VANTA_CSS = [
-  '.v-rows { display: flex; flex-direction: column; }',
-  '.v-row { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: clamp(28px,4vw,56px); align-items: center; padding: clamp(28px,3.4vw,40px) 0; border-top: 1px solid var(--line); }',
+  '.v-rows { display: flex; flex-direction: column; margin-top: clamp(28px,3.4vw,44px); }',
+  '.v-row { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: clamp(28px,4vw,56px); align-items: center; padding: clamp(28px,3.4vw,40px) 0; border-top: 1px solid var(--line); transition: opacity .6s ease, filter .6s ease; }',
+  '.v-locked .v-row { opacity: .55; filter: saturate(.6); }',
   '.v-shot { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #ecebe8; box-shadow: 0 18px 40px rgba(28,24,21,.10); }',
   '.v-shot img { display: block; width: 100%; height: auto; }',
   '.v-sketch { border-radius: 14px; border: 1px solid var(--line); background: #fff; display: flex; justify-content: center; padding: clamp(18px,2.4vw,28px); }',
   '.v-sketch img { display: block; width: 72%; height: auto; }',
   '.v-copy { display: flex; flex-direction: column; gap: 14px; }',
-  '.v-label { font-family: var(--font-mono); font-size: 12.5px; letter-spacing: .04em; color: var(--accent-text); }',
+  '.v-label { display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 12.5px; letter-spacing: .04em; color: var(--accent-text); }',
+  '.v-label svg { width: 13px; height: 13px; color: var(--ink-3); }',
   '.v-impact { margin: 0; font-family: var(--font-serif, Fraunces, serif); font-size: clamp(24px,2.4vw,30px); line-height: 1.2; color: var(--ink); }',
   '.v-how { margin: 0; font-size: 17px; line-height: 1.5; color: var(--ink-2); }',
-  '.v-lock { margin-top: clamp(8px,1.5vw,16px); display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: clamp(22px,2.6vw,28px) clamp(22px,2.8vw,32px); border: 1px solid var(--line); border-radius: 14px; background: #fff; }',
-  '.v-lock h2 { margin: 0 0 6px; font-size: 19px; font-weight: 600; line-height: 1.3; }',
+  '.v-read { align-self: flex-start; margin-top: 4px; font: inherit; font-size: 15px; font-weight: 600; padding: 12px 20px; border-radius: 8px; border: 0; background: var(--ink); color: var(--paper); cursor: pointer; animation: v-rise .6s cubic-bezier(.2,.7,.2,1) both .2s; }',
+  '.v-lock { margin-top: clamp(22px,2.6vw,32px); display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: clamp(22px,2.6vw,28px) clamp(22px,2.8vw,32px); border: 1px solid var(--line); border-radius: 14px; background: #fff; transition: opacity .4s ease, transform .4s ease; }',
+  '.v-lock-out { opacity: 0; transform: translateY(-12px) scale(.98); pointer-events: none; }',
+  '.v-lock h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: 19px; font-weight: 600; line-height: 1.3; }',
+  '.v-lock h2 svg { width: 16px; height: 16px; }',
   '.v-lock p { margin: 0; font-size: 15px; color: var(--ink-2); }',
   '.v-lock form { display: flex; gap: 10px; align-items: center; }',
   '.v-lock input { font: inherit; font-size: 15px; padding: 12px 14px; border: 1px solid var(--line-2); border-radius: 8px; width: 220px; background: var(--paper); color: var(--ink); }',
   '.v-lock button { font: inherit; font-size: 15px; font-weight: 600; padding: 12px 20px; border-radius: 8px; border: 0; background: var(--ink); color: var(--paper); cursor: pointer; }',
   '.v-lock button[disabled] { opacity: .6; cursor: default; }',
   '.v-err { color: #b3412f !important; margin-top: 6px !important; }',
-  '.v-soon { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; margin-top: 20px; }',
-  '.v-soon div { border: 1px dashed var(--line-2); border-radius: 12px; padding: 18px 20px; }',
-  '.v-soon b { display: block; font-size: 16px; margin-bottom: 4px; }',
-  '.v-soon span { font-size: 14px; color: var(--ink-3); font-family: var(--font-mono); }',
+  '.v-later { margin: 4px 0 0; font-family: var(--font-mono); font-size: 13px; color: var(--ink-3); }',
   '.v-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }',
-  '@media (max-width: 820px) { .v-row { grid-template-columns: 1fr; } .v-row .v-copy { order: 2; } .v-lock { flex-direction: column; align-items: stretch; } .v-lock form { flex-direction: column; align-items: stretch; } .v-lock input { width: auto; } .v-soon { grid-template-columns: 1fr; } }',
-].join('\n');
-
-const vantaCheck = async (pw) => {
-  const enc = new TextEncoder();
-  const key = await crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveBits']);
-  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: enc.encode(VANTA_PW.salt), iterations: VANTA_PW.iterations, hash: 'SHA-256' }, key, 256);
-  return Array.from(new Uint8Array(bits)).map((b) => b.toString(16).padStart(2, '0')).join('') === VANTA_PW.hash;
-};
-
-// The case study content is encrypted with the same password (AES-GCM, key from PBKDF2), so it can't be read without it.
-const VANTA_SS_CSS = [
-  '.v-cards { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; margin-top: 20px; }',
-  '.v-card { text-align: left; font: inherit; color: inherit; border: 1px solid var(--line-2); border-radius: 12px; padding: 18px 20px; background: var(--paper); }',
-  'button.v-card { cursor: pointer; transition: border-color .15s, transform .15s; }',
-  'button.v-card:hover { border-color: var(--ink); transform: translateY(-1px); }',
-  'button.v-card[aria-expanded="true"] { border-color: var(--ink); }',
-  '.v-card b { display: block; font-size: 16px; margin-bottom: 6px; }',
-  '.v-card span { font-size: 14px; color: var(--ink-3); font-family: var(--font-mono); }',
-  'div.v-card { border-style: dashed; }',
-  '.v-read { align-self: flex-start; margin-top: 6px; font: inherit; font-size: 15px; font-weight: 600; padding: 12px 20px; border-radius: 8px; border: 0; background: var(--ink); color: var(--paper); cursor: pointer; }',
-  '.v-later { margin: 6px 0 0; font-family: var(--font-mono); font-size: 13px; color: var(--ink-3); }',
-  '.v-lock { transition: opacity .4s ease, transform .4s ease; }',
-  '.v-lock-out { opacity: 0; transform: translateY(-12px) scale(.98); pointer-events: none; }',
-  '@keyframes v-rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }',
-  '.ss > * { animation: v-rise .8s cubic-bezier(.2,.7,.2,1) both; }',
-  '.ss > :nth-child(1) { animation-delay: .05s; } .ss > :nth-child(2) { animation-delay: .2s; } .ss > :nth-child(3) { animation-delay: .35s; } .ss > :nth-child(n+4) { animation-delay: .5s; }',
-  '@media (prefers-reduced-motion: reduce) { .ss > * { animation: none; } .v-lock { transition: none; } }',
-  '.ss { display: flex; flex-direction: column; gap: clamp(56px,7vw,88px); margin-top: clamp(40px,5vw,64px); }',
+  '.v-subnav { position: sticky; top: 72px; z-index: 5; display: flex; gap: 8px; margin-top: clamp(40px,5vw,64px); padding: 10px; border: 1px solid var(--line); border-radius: 12px; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(8px); animation: v-rise .6s cubic-bezier(.2,.7,.2,1) both; }',
+  '.v-subnav a { flex: 1; text-decoration: none; color: var(--ink-2); font-size: 14px; line-height: 1.3; padding: 10px 14px; border-radius: 8px; }',
+  '.v-subnav a b { display: block; font-family: var(--font-mono); font-size: 11.5px; font-weight: 500; color: var(--accent-text); margin-bottom: 2px; }',
+  '.v-subnav a { transition: background .2s, color .2s; }',
+  '.v-subnav a.on { background: var(--ink); color: var(--paper); }',
+  '.v-subnav a.on b { color: inherit; opacity: .75; }',
+  '.v-case { scroll-margin-top: 150px; }',
+  '.v-case + .v-case { margin-top: clamp(72px,9vw,120px); padding-top: clamp(56px,7vw,88px); border-top: 1px solid var(--line-2); }',
+  '.ss { display: flex; flex-direction: column; gap: clamp(56px,7vw,88px); margin-top: clamp(40px,5vw,56px); }',
   '.ss img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 14px 32px rgba(28,24,21,.08); cursor: zoom-in; background: #fff; }',
   '.ss-top { display: flex; flex-direction: column; gap: 20px; }',
   '.ss-kick { font-family: var(--font-mono); font-size: 13px; color: var(--accent-text); letter-spacing: .02em; }',
@@ -869,34 +852,63 @@ const VANTA_SS_CSS = [
   '.ss-quote p { margin: 0 0 10px; font-family: var(--font-serif, Fraunces, serif); font-size: 21px; line-height: 1.3; }',
   '.ss-quote div { font-size: 14px; color: var(--ink-3); }',
   '.ss-fig { margin: 0; display: flex; flex-direction: column; gap: 10px; }',
-  '.ss-fig figcaption { font-family: var(--font-mono); font-size: 12px; color: var(--ink-3); }',
+  '.ss-fig figcaption { font-family: var(--font-mono); font-size: 12px; line-height: 1.45; color: var(--ink-3); }',
   '.ss-close { margin: 0; font-family: var(--font-serif, Fraunces, serif); font-size: clamp(26px,3vw,38px); line-height: 1.18; max-width: 22em; }',
+  '@keyframes v-rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }',
+  '.v-case { animation: v-rise .8s cubic-bezier(.2,.7,.2,1) both .15s; }',
+  '.v-case + .v-case { animation-delay: .3s; }',
   '.v-zoom { position: fixed; inset: 0; z-index: 1000; background: rgba(20,17,14,.88); display: flex; align-items: center; justify-content: center; padding: 4vw; cursor: zoom-out; }',
-  '.v-zoom img { max-width: 100%; max-height: 100%; border-radius: 10px; box-shadow: 0 30px 80px rgba(0,0,0,.4); }',
+  '.v-zoom img { max-width: 100%; max-height: 100%; border-radius: 10px; box-shadow: 0 30px 80px rgba(0,0,0,.4); background: #fff; }',
   '.v-zoom button { position: absolute; top: 18px; right: 22px; font: inherit; font-size: 15px; color: #fff; background: rgba(255,255,255,.14); border: 0; border-radius: 999px; padding: 8px 14px; cursor: pointer; }',
-  '@media (max-width: 820px) { .v-cards, .ss-two, .ss-grid2, .ss-grid3, .ss-stats { grid-template-columns: 1fr; } }',
+  '@media (max-width: 820px) { .v-row { grid-template-columns: 1fr; } .v-row .v-copy { order: 2; } .v-lock { flex-direction: column; align-items: stretch; } .v-lock form { flex-direction: column; align-items: stretch; } .v-lock input { width: auto; } .ss-two, .ss-grid2, .ss-grid3, .ss-stats { grid-template-columns: 1fr; } .v-subnav { top: 64px; } .v-subnav a { font-size: 13px; padding: 8px 10px; } }',
+  '@media (prefers-reduced-motion: reduce) { .v-case, .v-subnav, .v-read { animation: none; } .v-lock, .v-row { transition: none; } }',
 ].join('\n');
+
+const VantaLockIcon = () => (
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
+    <rect x="3" y="7" width="10" height="7" rx="1.6" /><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" />
+  </svg>
+);
+
+const vantaKey = async (pw, salt, usage) => {
+  const enc = new TextEncoder();
+  const base = await crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, [usage === 'bits' ? 'deriveBits' : 'deriveKey']);
+  return { base, enc };
+};
+
+const vantaCheck = async (pw) => {
+  const { base, enc } = await vantaKey(pw, null, 'bits');
+  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: enc.encode(VANTA_PW.salt), iterations: VANTA_PW.iterations, hash: 'SHA-256' }, base, 256);
+  return Array.from(new Uint8Array(bits)).map((b) => b.toString(16).padStart(2, '0')).join('') === VANTA_PW.hash;
+};
 
 const vantaB64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 const vantaDecrypt = async (pw) => {
   const res = await fetch(ART + 'vanta-selfserve.enc', { cache: 'no-cache' });
   if (!res.ok) throw new Error('missing');
   const box = await res.json();
-  const enc = new TextEncoder();
-  const base = await crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveKey']);
+  const { base } = await vantaKey(pw, null, 'key');
   const salt = new Uint8Array(box.salt.match(/../g).map((h) => parseInt(h, 16)));
   const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: box.iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
   const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: vantaB64(box.iv) }, key, vantaB64(box.ct));
-  return JSON.parse(new TextDecoder().decode(plain)).html;
+  const data = JSON.parse(new TextDecoder().decode(plain));
+  return { ss: data.ss || data.html || null, ops: data.ops || null };
 };
+
+const VANTA_CASES = [
+  { id: 'v-case-ss', key: 'ss', no: '01', short: 'Getting first-time customers audit-ready' },
+  { id: 'v-case-ops', key: 'ops', no: '02', short: 'Raising the bar on craft' },
+];
 
 const VantaCase = () => {
   const [pw, setPw] = React.useState('');
   const [status, setStatus] = React.useState('locked');
-  const [ssHtml, setSsHtml] = React.useState(null);
-  const [ssOpen, setSsOpen] = React.useState(false);
+  const [docs, setDocs] = React.useState({ ss: null, ops: null });
+  const [active, setActive] = React.useState('v-case-ss');
   const [zoom, setZoom] = React.useState(null);
-  const ssRef = React.useRef(null);
+  const open = status === 'open';
+  const unlocked = open || status === 'leaving';
+
   const unlock = async (e) => {
     e.preventDefault();
     if (!pw) return;
@@ -904,37 +916,54 @@ const VantaCase = () => {
     let ok = false;
     try { ok = await vantaCheck(pw); } catch (err) { ok = false; }
     if (!ok) { setStatus('error'); return; }
-    let html = null;
-    try { html = await vantaDecrypt(pw); } catch (err) { html = null; }
+    let d = { ss: null, ops: null };
+    try { d = await vantaDecrypt(pw); } catch (err) { d = { ss: null, ops: null }; }
     setPw('');
-    setSsHtml(html);
-    setSsOpen(!!html);
+    setDocs(d);
     setStatus('leaving');
+    setTimeout(() => setStatus('open'), 420);
+  };
+
+  const jump = (id) => (e) => {
+    if (e) e.preventDefault();
+    const go = (smooth) => {
+      const el = document.getElementById(id);
+      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 140, behavior: smooth ? 'smooth' : 'auto' });
+    };
+    go(true);
     setTimeout(() => {
-      setStatus('open');
-      setTimeout(() => {
-        if (!ssRef.current) return;
-        const y = ssRef.current.getBoundingClientRect().top + window.scrollY - 96;
-        window.scrollTo({ top: y, behavior: 'smooth' });
-      }, 150);
-    }, 420);
+      const el = document.getElementById(id);
+      if (el && Math.abs(el.getBoundingClientRect().top - 140) > 40) go(true);
+    }, 900);
   };
-  const openSs = () => {
-    const next = !ssOpen;
-    setSsOpen(next);
-    if (next) setTimeout(() => { if (ssRef.current) ssRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
-  };
-  const onSsClick = (e) => { if (e.target && e.target.tagName === 'IMG') setZoom({ src: e.target.src, alt: e.target.alt }); };
+
+  const onDocClick = (e) => { if (e.target && e.target.tagName === 'IMG') setZoom({ src: e.target.src, alt: e.target.alt }); };
+
   React.useEffect(() => {
     if (!zoom) return undefined;
     const onKey = (e) => { if (e.key === 'Escape') setZoom(null); };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [zoom]);
+
+  React.useEffect(() => {
+    if (!open || !('IntersectionObserver' in window)) return undefined;
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    VANTA_CASES.forEach((c) => { const el = document.getElementById(c.id); if (el) io.observe(el); });
+    return () => io.disconnect();
+  }, [open, docs]);
+
+  const shown = VANTA_CASES.filter((c) => docs[c.key]);
+  const readBtn = (key, id) => (open && (docs[key]
+    ? <button type="button" className="v-read" onClick={jump(id)}>Read the case study ↓</button>
+    : <p className="v-later">Full case study coming soon</p>));
+  const label = <div className="v-label">{!unlocked && <VantaLockIcon />}Impact</div>;
+
   return (
     <div data-screen-label="case-vanta">
       <style>{VANTA_CSS}</style>
-      <style>{VANTA_SS_CSS}</style>
       <header className="case-hero wrap">
         <nav className="crumbs" aria-label="Breadcrumb">
           <a href="index.html#work">All work</a>
@@ -944,33 +973,12 @@ const VantaCase = () => {
         <h1 className="h-xl reveal" style={{ maxWidth: '15em' }}>Getting customers audit-ready, and helping Vanta ship faster.</h1>
       </header>
 
-      <div className="wrap" style={{ marginTop: 'clamp(28px,3.4vw,44px)' }}>
-        <div className="v-rows">
-          <div className="v-row">
-            <div className="v-shot"><img src={ART + 'vanta-selfserve-home.webp'} alt="Vanta's redesigned agent-forward Home, with a SOC 2 setup checklist" /></div>
-            <div className="v-copy">
-              <div className="v-label">Impact</div>
-              <p className="v-impact">Got first-time customers audit-ready faster by improving activation’s leading indicators.</p>
-              <p className="v-how">More teammate invites, week-one policy adoption and identity-provider connections. I led a five-week discovery sprint and the designers who shipped captive onboarding, designing hands-on alongside them.</p>
-              {status === 'open' && !ssHtml && <p className="v-later">Full case study coming soon</p>}
-            </div>
-          </div>
-          <div className="v-row">
-            <div className="v-copy">
-              <div className="v-label">Impact</div>
-              <p className="v-impact">Raised the bar on craft by defining how design, product and engineering ship together.</p>
-              <p className="v-how">I defined design’s place in Vanta’s delivery framework, negotiated it with engineering, product and ops, then rolled it out across the org.</p>
-              {status === 'open' && <p className="v-later">Full case study coming soon</p>}
-            </div>
-            <div className="v-sketch"><img src={ART + 'vanta-6plus1-sketch.webp'} alt="Hand-drawn sketch of a designer with three design cards in a box labeled For this cycle" /></div>
-          </div>
-        </div>
-
-        {status !== 'open' && (
+      <div className="wrap">
+        {!open && (
           <section className={'v-lock' + (status === 'leaving' ? ' v-lock-out' : '')} aria-live="polite">
             <div>
-              <h2>The full case study is password protected</h2>
-              <p>It includes internal metrics and work in progress. Reach out and I’ll share the password.</p>
+              <h2><VantaLockIcon />Two case studies, password protected</h2>
+              <p>They include internal metrics and work in progress. Reach out and I’ll share the password.</p>
               {status === 'error' && <p className="v-err" role="alert">That password didn’t work. Try again.</p>}
             </div>
             <form onSubmit={unlock}>
@@ -980,8 +988,43 @@ const VantaCase = () => {
             </form>
           </section>
         )}
-        {status === 'open' && ssHtml && ssOpen && (
-          <div ref={ssRef} className="ss" onClick={onSsClick} dangerouslySetInnerHTML={{ __html: ssHtml }} />
+
+        <div className={'v-rows' + (unlocked ? '' : ' v-locked')}>
+          <div className="v-row">
+            <div className="v-shot"><img src={ART + 'vanta-selfserve-home.webp'} alt="Vanta's redesigned agent-forward Home, with a SOC 2 setup checklist" /></div>
+            <div className="v-copy">
+              {label}
+              <p className="v-impact">Got first-time customers audit-ready faster by improving activation’s leading indicators.</p>
+              <p className="v-how">More teammate invites, week-one policy adoption and identity-provider connections. I led a five-week discovery sprint and the designers who shipped captive onboarding, designing hands-on alongside them.</p>
+              {readBtn('ss', 'v-case-ss')}
+            </div>
+          </div>
+          <div className="v-row">
+            <div className="v-copy">
+              {label}
+              <p className="v-impact">Raised the bar on craft by defining how design, product and engineering ship together.</p>
+              <p className="v-how">I defined design’s place in Vanta’s delivery framework, negotiated it with engineering, product and ops, then rolled it out across the org.</p>
+              {readBtn('ops', 'v-case-ops')}
+            </div>
+            <div className="v-sketch"><img src={ART + 'vanta-6plus1-sketch.webp'} alt="Hand-drawn sketch of a designer with three design cards in a box labeled For this cycle" /></div>
+          </div>
+        </div>
+
+        {open && shown.length > 0 && (
+          <>
+            {shown.length > 1 && (
+              <nav className="v-subnav" aria-label="Vanta case studies">
+                {shown.map((c) => (
+                  <a key={c.id} href={'#' + c.id} className={active === c.id ? 'on' : ''} onClick={jump(c.id)}><b>Case study {c.no}</b>{c.short}</a>
+                ))}
+              </nav>
+            )}
+            {shown.map((c) => (
+              <article key={c.id} id={c.id} className="v-case" onClick={onDocClick}>
+                <div className="ss" dangerouslySetInnerHTML={{ __html: docs[c.key] }} />
+              </article>
+            ))}
+          </>
         )}
       </div>
       {zoom && (
