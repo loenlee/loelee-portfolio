@@ -824,13 +824,9 @@ const VANTA_CSS = [
   '.v-err { color: #b3412f !important; margin-top: 6px !important; }',
   '.v-later { margin: 4px 0 0; font-family: var(--font-mono); font-size: 13px; color: var(--ink-3); }',
   '.v-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }',
-  '.v-subnav { position: sticky; top: 72px; z-index: 5; display: flex; gap: 8px; margin-top: clamp(40px,5vw,64px); padding: 10px; border: 1px solid var(--line); border-radius: 12px; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(8px); animation: v-rise .6s cubic-bezier(.2,.7,.2,1) both; }',
-  '.v-subnav a { flex: 1; text-decoration: none; color: var(--ink-2); font-size: 14px; line-height: 1.3; padding: 10px 14px; border-radius: 8px; }',
-  '.v-subnav a b { display: block; font-family: var(--font-mono); font-size: 11.5px; font-weight: 500; color: var(--accent-text); margin-bottom: 2px; }',
-  '.v-subnav a { transition: background .2s, color .2s; }',
-  '.v-subnav a.on { background: var(--ink); color: var(--paper); }',
-  '.v-subnav a.on b { color: inherit; opacity: .75; }',
-  '.v-case { scroll-margin-top: 150px; }',
+  '.v-case { scroll-margin-top: 120px; }',
+  '.v-case .ss-sec { scroll-margin-top: 120px; }',
+  '.v-case:first-of-type { margin-top: clamp(40px,5vw,64px); }',
   '.v-case + .v-case { margin-top: clamp(72px,9vw,120px); padding-top: clamp(56px,7vw,88px); border-top: 1px solid var(--line-2); }',
   '.ss { display: flex; flex-direction: column; gap: clamp(56px,7vw,88px); margin-top: clamp(40px,5vw,56px); }',
   '.ss img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 14px 32px rgba(28,24,21,.08); cursor: zoom-in; background: #fff; }',
@@ -854,14 +850,29 @@ const VANTA_CSS = [
   '.ss-fig { margin: 0; display: flex; flex-direction: column; gap: 10px; }',
   '.ss-fig figcaption { font-family: var(--font-mono); font-size: 12px; line-height: 1.45; color: var(--ink-3); }',
   '.ss-close { margin: 0; font-family: var(--font-serif, Fraunces, serif); font-size: clamp(26px,3vw,38px); line-height: 1.18; max-width: 22em; }',
+  '.v-rail ol { max-height: calc(100vh - 160px); overflow-y: auto; scrollbar-width: none; }',
+  '.v-rail .v-par a { padding-top: 14px; color: var(--ink-2); line-height: 1.3; }',
+  '.v-rail .v-par:first-child a { padding-top: 9px; }',
+  '.v-rail .v-rn { display: block; font-size: 11px; color: var(--accent-text); margin-bottom: 3px; }',
+  '.v-rail .v-sub a { padding: 6px 0 6px 28px; font-size: 12px; }',
+  '.v-rail .v-sub a.active { padding-left: 27px; }',
+  '.v-cnav .case-nav-list { display: none; }',
+  '.v-cnav .case-nav-compact { display: flex; align-items: center; gap: 12px; width: 100%; padding: 13px 0; background: none; border: 0; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }',
+  '.v-cnav .case-nav-compact .cn-t { flex: 1; min-width: 0; font-family: var(--font-mono); font-size: 12.5px; letter-spacing: 0.04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }',
+  '.v-cnav .cn-caret { font-size: 12px; color: var(--ink-3); transition: transform .2s; }',
+  '.v-cnav .cn-caret.up { transform: rotate(180deg); }',
+  '.v-cnav .case-nav-menu { list-style: none; margin: 0; padding-top: 0; padding-bottom: 10px; max-height: 60vh; overflow-y: auto; }',
+  '.v-cnav .case-nav-menu a { display: flex; width: 100%; padding: 11px 0; border-top: 1px solid var(--line); }',
+  '.v-cnav .case-nav-menu .v-par a { color: var(--ink); font-weight: 600; }',
+  '.v-cnav .case-nav-menu .v-sub a { padding-left: 18px; }',
   '@keyframes v-rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }',
   '.v-case { animation: v-rise .8s cubic-bezier(.2,.7,.2,1) both .15s; }',
   '.v-case + .v-case { animation-delay: .3s; }',
   '.v-zoom { position: fixed; inset: 0; z-index: 1000; background: rgba(20,17,14,.88); display: flex; align-items: center; justify-content: center; padding: 4vw; cursor: zoom-out; }',
   '.v-zoom img { max-width: 100%; max-height: 100%; border-radius: 10px; box-shadow: 0 30px 80px rgba(0,0,0,.4); background: #fff; }',
   '.v-zoom button { position: absolute; top: 18px; right: 22px; font: inherit; font-size: 15px; color: #fff; background: rgba(255,255,255,.14); border: 0; border-radius: 999px; padding: 8px 14px; cursor: pointer; }',
-  '@media (max-width: 820px) { .v-row { grid-template-columns: 1fr; } .v-row .v-copy { order: 2; } .v-lock { flex-direction: column; align-items: stretch; } .v-lock form { flex-direction: column; align-items: stretch; } .v-lock input { width: auto; } .ss-two, .ss-grid2, .ss-grid3, .ss-stats { grid-template-columns: 1fr; } .v-subnav { top: 64px; } .v-subnav a { font-size: 13px; padding: 8px 10px; } }',
-  '@media (prefers-reduced-motion: reduce) { .v-case, .v-subnav, .v-read { animation: none; } .v-lock, .v-row { transition: none; } }',
+  '@media (max-width: 820px) { .v-row { grid-template-columns: 1fr; } .v-row .v-copy { order: 2; } .v-lock { flex-direction: column; align-items: stretch; } .v-lock form { flex-direction: column; align-items: stretch; } .v-lock input { width: auto; } .ss-two, .ss-grid2, .ss-grid3, .ss-stats { grid-template-columns: 1fr; } }',
+  '@media (prefers-reduced-motion: reduce) { .v-case, .v-read { animation: none; } .v-lock, .v-row { transition: none; } }',
 ].join('\n');
 
 const VantaLockIcon = () => (
@@ -896,15 +907,90 @@ const vantaDecrypt = async (pw) => {
 };
 
 const VANTA_CASES = [
-  { id: 'v-case-ss', key: 'ss', no: '01', short: 'Getting first-time customers audit-ready' },
+  { id: 'v-case-ss', key: 'ss', no: '01', short: 'Getting customers audit-ready' },
   { id: 'v-case-ops', key: 'ops', no: '02', short: 'Raising the bar on craft' },
 ];
+
+const vantaScrollTo = (id) => {
+  const off = () => (window.innerWidth >= 1100 ? 90 : 130);
+  const go = () => {
+    const el = document.getElementById(id);
+    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - off(), behavior: 'smooth' });
+  };
+  go();
+  setTimeout(() => {
+    const el = document.getElementById(id);
+    if (el && Math.abs(el.getBoundingClientRect().top - off()) > 40) go();
+  }, 900);
+  history.replaceState(null, '', '#' + id);
+};
+
+// Left rail like the other case studies, with each case study as a parent and its sections beneath.
+const VantaNav = ({ groups }) => {
+  const flat = [];
+  groups.forEach((g) => {
+    flat.push({ id: g.id, label: g.short, no: g.no, parent: true });
+    g.secs.forEach((x) => flat.push({ id: x.id, label: x.label }));
+  });
+  const [active, setActive] = React.useState(-1);
+  const [show, setShow] = React.useState(false);
+  const [top, setTop] = React.useState(0);
+  const [open, setOpen] = React.useState(false);
+
+  React.useEffect(() => {
+    const siteNav = document.querySelector('.nav');
+    const onScroll = () => {
+      const h = siteNav ? siteNav.getBoundingClientRect().height : 0;
+      setTop(h);
+      const line = h + Math.max(140, window.innerHeight * 0.35);
+      let a = -1;
+      flat.forEach((it, i) => { const el = document.getElementById(it.id); if (el && el.getBoundingClientRect().top <= line) a = i; });
+      setActive(a);
+      const last = document.getElementById(groups[groups.length - 1].id);
+      setShow(a >= 0 && !!last && last.getBoundingClientRect().bottom > line);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); };
+  }, [groups]);
+
+  const jump = (id) => (e) => { e.preventDefault(); setOpen(false); vantaScrollTo(id); };
+  const item = (it, i) => (
+    <li key={it.id} className={it.parent ? 'v-par' : 'v-sub'}>
+      <a href={'#' + it.id} onClick={jump(it.id)} className={i === active ? 'active' : ''} aria-current={i === active ? 'step' : undefined}>
+        {it.parent && <span className="v-rn">Case study {it.no}</span>}{it.label}
+      </a>
+    </li>
+  );
+  const cur = flat[Math.max(active, 0)];
+  const curGroup = groups.find((g) => g.id === cur.id || g.secs.some((x) => x.id === cur.id)) || groups[0];
+
+  return (
+    <>
+      <nav className={'case-rail v-rail' + (show ? ' show' : '')} aria-label="Vanta case studies, side">
+        <ol>{flat.map(item)}</ol>
+      </nav>
+      {show && (
+        <nav className="case-nav v-cnav is-stuck" style={{ position: 'fixed', left: 0, right: 0, top: top, margin: 0 }} aria-label="Vanta case studies">
+          <div className="wrap case-nav-inner">
+            <button type="button" className="case-nav-compact" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
+              <span className="cn-n">{curGroup.no}</span>
+              <span className="cn-t">{cur.parent ? cur.label : curGroup.short + ' · ' + cur.label}</span>
+              <span className={'cn-caret' + (open ? ' up' : '')} aria-hidden="true">▾</span>
+            </button>
+          </div>
+          {open && <ol className="wrap case-nav-menu">{flat.map(item)}</ol>}
+        </nav>
+      )}
+    </>
+  );
+};
 
 const VantaCase = () => {
   const [pw, setPw] = React.useState('');
   const [status, setStatus] = React.useState('locked');
   const [docs, setDocs] = React.useState({ ss: null, ops: null });
-  const [active, setActive] = React.useState('v-case-ss');
   const [zoom, setZoom] = React.useState(null);
   const open = status === 'open';
   const unlocked = open || status === 'leaving';
@@ -924,18 +1010,8 @@ const VantaCase = () => {
     setTimeout(() => setStatus('open'), 420);
   };
 
-  const jump = (id) => (e) => {
-    if (e) e.preventDefault();
-    const go = (smooth) => {
-      const el = document.getElementById(id);
-      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 140, behavior: smooth ? 'smooth' : 'auto' });
-    };
-    go(true);
-    setTimeout(() => {
-      const el = document.getElementById(id);
-      if (el && Math.abs(el.getBoundingClientRect().top - 140) > 40) go(true);
-    }, 900);
-  };
+  const jump = (id) => (e) => { if (e) e.preventDefault(); vantaScrollTo(id); };
+  const [groups, setGroups] = React.useState([]);
 
   const onDocClick = (e) => { if (e.target && e.target.tagName === 'IMG') setZoom({ src: e.target.src, alt: e.target.alt }); };
 
@@ -947,12 +1023,18 @@ const VantaCase = () => {
   }, [zoom]);
 
   React.useEffect(() => {
-    if (!open || !('IntersectionObserver' in window)) return undefined;
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((en) => { if (en.isIntersecting) setActive(en.target.id); });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    VANTA_CASES.forEach((c) => { const el = document.getElementById(c.id); if (el) io.observe(el); });
-    return () => io.disconnect();
+    if (!open) return;
+    const gs = VANTA_CASES.filter((c) => docs[c.key]).map((c) => {
+      const art = document.getElementById(c.id);
+      const secs = art ? Array.from(art.querySelectorAll('.ss-sec')).map((sec, i) => {
+        sec.id = c.id + '-s' + (i + 1);
+        const k = sec.querySelector('.ss-kick');
+        const t = k ? k.textContent : '';
+        return { id: sec.id, label: (t.split('·')[1] || t).trim() };
+      }) : [];
+      return { ...c, secs };
+    });
+    setGroups(gs);
   }, [open, docs]);
 
   const shown = VANTA_CASES.filter((c) => docs[c.key]);
@@ -963,6 +1045,7 @@ const VantaCase = () => {
 
   return (
     <div data-screen-label="case-vanta">
+      <style>{CASE_NAV_CSS}</style>
       <style>{VANTA_CSS}</style>
       <header className="case-hero wrap">
         <nav className="crumbs" aria-label="Breadcrumb">
@@ -1012,13 +1095,7 @@ const VantaCase = () => {
 
         {open && shown.length > 0 && (
           <>
-            {shown.length > 1 && (
-              <nav className="v-subnav" aria-label="Vanta case studies">
-                {shown.map((c) => (
-                  <a key={c.id} href={'#' + c.id} className={active === c.id ? 'on' : ''} onClick={jump(c.id)}><b>Case study {c.no}</b>{c.short}</a>
-                ))}
-              </nav>
-            )}
+            {groups.length > 0 && <VantaNav groups={groups} />}
             {shown.map((c) => (
               <article key={c.id} id={c.id} className="v-case" onClick={onDocClick}>
                 <div className="ss" dangerouslySetInnerHTML={{ __html: docs[c.key] }} />
