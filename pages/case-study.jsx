@@ -851,10 +851,9 @@ const VANTA_CSS = [
   '.ss-fig figcaption { font-family: var(--font-mono); font-size: 12px; line-height: 1.45; color: var(--ink-3); }',
   '.ss-close { margin: 0; font-family: var(--font-serif, Fraunces, serif); font-size: clamp(26px,3vw,38px); line-height: 1.18; max-width: 22em; }',
   '.v-rail ol { max-height: calc(100vh - 160px); overflow-y: auto; scrollbar-width: none; }',
-  '.v-rail .v-par a { padding-top: 14px; color: var(--ink-2); line-height: 1.3; }',
+  '.v-rail .v-par a { padding-top: 16px; color: var(--ink); line-height: 1.35; }',
   '.v-rail .v-par:first-child a { padding-top: 9px; }',
-  '.v-rail .v-rn { display: block; font-size: 11px; color: var(--accent-text); margin-bottom: 3px; }',
-  '.v-rail .v-sub a { padding: 6px 0 6px 28px; font-size: 12px; }',
+  '.v-rail .v-sub a { padding: 6px 0 6px 28px; }',
   '.v-rail .v-sub a.active { padding-left: 27px; }',
   '.v-cnav .case-nav-list { display: none; }',
   '.v-cnav .case-nav-compact { display: flex; align-items: center; gap: 12px; width: 100%; padding: 13px 0; background: none; border: 0; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }',
@@ -959,7 +958,7 @@ const VantaNav = ({ groups }) => {
   const item = (it, i) => (
     <li key={it.id} className={it.parent ? 'v-par' : 'v-sub'}>
       <a href={'#' + it.id} onClick={jump(it.id)} className={i === active ? 'active' : ''} aria-current={i === active ? 'step' : undefined}>
-        {it.parent && <span className="v-rn">Case study {it.no}</span>}{it.label}
+        {it.label}
       </a>
     </li>
   );
@@ -975,7 +974,6 @@ const VantaNav = ({ groups }) => {
         <nav className="case-nav v-cnav is-stuck" style={{ position: 'fixed', left: 0, right: 0, top: top, margin: 0 }} aria-label="Vanta case studies">
           <div className="wrap case-nav-inner">
             <button type="button" className="case-nav-compact" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
-              <span className="cn-n">{curGroup.no}</span>
               <span className="cn-t">{cur.parent ? cur.label : curGroup.short + ' · ' + cur.label}</span>
               <span className={'cn-caret' + (open ? ' up' : '')} aria-hidden="true">▾</span>
             </button>
