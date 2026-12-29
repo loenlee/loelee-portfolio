@@ -841,6 +841,14 @@ const VANTA_SS_CSS = [
   '.v-card b { display: block; font-size: 16px; margin-bottom: 6px; }',
   '.v-card span { font-size: 14px; color: var(--ink-3); font-family: var(--font-mono); }',
   'div.v-card { border-style: dashed; }',
+  '.v-read { align-self: flex-start; margin-top: 6px; font: inherit; font-size: 15px; font-weight: 600; padding: 12px 20px; border-radius: 8px; border: 0; background: var(--ink); color: var(--paper); cursor: pointer; }',
+  '.v-later { margin: 6px 0 0; font-family: var(--font-mono); font-size: 13px; color: var(--ink-3); }',
+  '.v-lock { transition: opacity .4s ease, transform .4s ease; }',
+  '.v-lock-out { opacity: 0; transform: translateY(-12px) scale(.98); pointer-events: none; }',
+  '@keyframes v-rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }',
+  '.ss > * { animation: v-rise .8s cubic-bezier(.2,.7,.2,1) both; }',
+  '.ss > :nth-child(1) { animation-delay: .05s; } .ss > :nth-child(2) { animation-delay: .2s; } .ss > :nth-child(3) { animation-delay: .35s; } .ss > :nth-child(n+4) { animation-delay: .5s; }',
+  '@media (prefers-reduced-motion: reduce) { .ss > * { animation: none; } .v-lock { transition: none; } }',
   '.ss { display: flex; flex-direction: column; gap: clamp(56px,7vw,88px); margin-top: clamp(40px,5vw,64px); }',
   '.ss img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 14px 32px rgba(28,24,21,.08); cursor: zoom-in; background: #fff; }',
   '.ss-top { display: flex; flex-direction: column; gap: 20px; }',
@@ -895,9 +903,21 @@ const VantaCase = () => {
     setStatus('checking');
     let ok = false;
     try { ok = await vantaCheck(pw); } catch (err) { ok = false; }
-    if (ok) { try { setSsHtml(await vantaDecrypt(pw)); } catch (err) { setSsHtml(null); } }
-    setStatus(ok ? 'open' : 'error');
-    if (ok) setPw('');
+    if (!ok) { setStatus('error'); return; }
+    let html = null;
+    try { html = await vantaDecrypt(pw); } catch (err) { html = null; }
+    setPw('');
+    setSsHtml(html);
+    setSsOpen(!!html);
+    setStatus('leaving');
+    setTimeout(() => {
+      setStatus('open');
+      setTimeout(() => {
+        if (!ssRef.current) return;
+        const y = ssRef.current.getBoundingClientRect().top + window.scrollY - 96;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      }, 150);
+    }, 420);
   };
   const openSs = () => {
     const next = !ssOpen;
@@ -932,6 +952,7 @@ const VantaCase = () => {
               <div className="v-label">Impact</div>
               <p className="v-impact">Got first-time customers audit-ready faster by improving activation’s leading indicators.</p>
               <p className="v-how">More teammate invites, week-one policy adoption and identity-provider connections. I led a five-week discovery sprint and the designers who shipped captive onboarding, designing hands-on alongside them.</p>
+              {status === 'open' && !ssHtml && <p className="v-later">Full case study coming soon</p>}
             </div>
           </div>
           <div className="v-row">
@@ -939,40 +960,26 @@ const VantaCase = () => {
               <div className="v-label">Impact</div>
               <p className="v-impact">Raised the bar on craft by defining how design, product and engineering ship together.</p>
               <p className="v-how">I defined design’s place in Vanta’s delivery framework, negotiated it with engineering, product and ops, then rolled it out across the org.</p>
+              {status === 'open' && <p className="v-later">Full case study coming soon</p>}
             </div>
             <div className="v-sketch"><img src={ART + 'vanta-6plus1-sketch.webp'} alt="Hand-drawn sketch of a designer with three design cards in a box labeled For this cycle" /></div>
           </div>
         </div>
 
-        <section className="v-lock" aria-live="polite">
-          {status === 'open' ? (
-            <div style={{ width: '100%' }}>
-              <h2>Thanks for unlocking</h2>
-              <p>Pick a case study to read.</p>
-              <div className="v-cards">
-                {ssHtml ? (
-                  <button type="button" className="v-card" aria-expanded={ssOpen} onClick={openSs}><b>Getting first-time customers audit-ready, faster</b><span>{ssOpen ? 'Hide case study' : 'Read case study →'}</span></button>
-                ) : (
-                  <div className="v-card"><b>Getting first-time customers audit-ready, faster</b><span>Coming soon</span></div>
-                )}
-                <div className="v-card"><b>Defining design’s place in Vanta’s delivery framework</b><span>Coming soon</span></div>
-              </div>
+        {status !== 'open' && (
+          <section className={'v-lock' + (status === 'leaving' ? ' v-lock-out' : '')} aria-live="polite">
+            <div>
+              <h2>The full case study is password protected</h2>
+              <p>It includes internal metrics and work in progress. Reach out and I’ll share the password.</p>
+              {status === 'error' && <p className="v-err" role="alert">That password didn’t work. Try again.</p>}
             </div>
-          ) : (
-            <>
-              <div>
-                <h2>The full case study is password protected</h2>
-                <p>It includes internal metrics and work in progress. Reach out and I’ll share the password.</p>
-                {status === 'error' && <p className="v-err" role="alert">That password didn’t work. Try again.</p>}
-              </div>
-              <form onSubmit={unlock}>
-                <label htmlFor="vanta-pw" className="v-sr">Password</label>
-                <input id="vanta-pw" type="password" placeholder="Password" autoComplete="current-password" value={pw} onChange={(e) => setPw(e.target.value)} />
-                <button type="submit" disabled={status === 'checking'}>{status === 'checking' ? 'Checking…' : 'Unlock'}</button>
-              </form>
-            </>
-          )}
-        </section>
+            <form onSubmit={unlock}>
+              <label htmlFor="vanta-pw" className="v-sr">Password</label>
+              <input id="vanta-pw" type="password" placeholder="Password" autoComplete="current-password" value={pw} onChange={(e) => setPw(e.target.value)} />
+              <button type="submit" disabled={status === 'checking' || status === 'leaving'}>{status === 'checking' || status === 'leaving' ? 'Unlocking…' : 'Unlock'}</button>
+            </form>
+          </section>
+        )}
         {status === 'open' && ssHtml && ssOpen && (
           <div ref={ssRef} className="ss" onClick={onSsClick} dangerouslySetInnerHTML={{ __html: ssHtml }} />
         )}
